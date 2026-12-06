@@ -76,21 +76,22 @@
           </ul>
 
           <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
-            <li class="settings-menu-item">
+            <li class="settings-menu-item" (pointerenter)="onSettingsPointerEnter($event)"
+              (pointerleave)="onSettingsPointerLeave($event)" (pointerdown)="rememberSettingsPointer($event)"
+              (focusout)="closeSettingsIfFocusLeaves($event)">
               <button class="nav-link settings-menu-trigger" type="button"
                 [attr.aria-label]="'NAV.SETTINGS' | translate" aria-haspopup="true" [attr.aria-expanded]="settingsOpen"
-                aria-controls="language-settings" [class.open]="settingsOpen" (click)="settingsOpen = !settingsOpen">
+                aria-controls="language-settings" [class.open]="settingsOpen" (click)="toggleSettings($event)">
                 <svg lucideSettings color="#fff" [size]="22"></svg>
               </button>
-              @if (settingsOpen) {
-              <div class="settings-menu" id="language-settings" [attr.aria-label]="'NAV.LANGUAGE' | translate">
+              <div class="settings-menu" id="language-settings" [class.open]="settingsOpen"
+                [attr.aria-hidden]="!settingsOpen" [attr.aria-label]="'NAV.LANGUAGE' | translate">
                 <p>{{ 'NAV.LANGUAGE' | translate }}</p>
                 <button type="button" [attr.aria-pressed]="translate.currentLang() === 'en'"
                   (click)="changeLanguage('en')">{{ 'LANGUAGES.ENGLISH' | translate }}</button>
                 <button type="button" [attr.aria-pressed]="translate.currentLang() === 'es'"
                   (click)="changeLanguage('es')">{{ 'LANGUAGES.SPANISH' | translate }}</button>
               </div>
-              }
             </li>
             @if (isAdmin()) {
             <li class="admin-menu-item" routerLinkActive="active">

@@ -46,6 +46,7 @@ export class AppNavComponent {
   readonly LucideLogOut = LucideLogOut;
   readonly LucideLogIn = LucideLogIn;
   settingsOpen = false;
+  private settingsPointerType: string | null = null;
 
   readonly translate = inject(TranslateService);
   private breakpointObserver = inject(BreakpointObserver);
@@ -76,6 +77,38 @@ export class AppNavComponent {
   logout() {
     this.authService.clearToken();
     this.router.navigate(['/login']);
+  }
+
+  onSettingsPointerEnter(event: PointerEvent) {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+      this.settingsOpen = true;
+    }
+  }
+
+  onSettingsPointerLeave(event: PointerEvent) {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+      this.settingsOpen = false;
+    }
+  }
+
+  rememberSettingsPointer(event: PointerEvent) {
+    this.settingsPointerType = event.pointerType;
+  }
+
+  toggleSettings(event: MouseEvent) {
+    const pointerType = this.settingsPointerType;
+    this.settingsPointerType = null;
+    if (event.detail > 0 && (pointerType === 'mouse' || pointerType === 'pen')) return;
+    this.settingsOpen = !this.settingsOpen;
+  }
+
+  closeSettingsIfFocusLeaves(event: FocusEvent) {
+    const nextTarget = event.relatedTarget;
+    if (nextTarget instanceof HTMLElement && event.currentTarget instanceof HTMLElement
+      && event.currentTarget.contains(nextTarget)) {
+      return;
+    }
+    this.settingsOpen = false;
   }
 
   changeLanguage(language: AppLanguage) {

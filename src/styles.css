@@ -16,7 +16,18 @@
   animation: none;
 }
 
-::view-transition-old(page-hero),
+::view-transition-group(routed-content) {
+  animation: none;
+}
+
+::view-transition-group(page-hero) {
+  animation: none;
+}
+
+::view-transition-old(page-hero) {
+  animation: 140ms ease-out both hero-fade-out;
+}
+
 ::view-transition-new(page-hero) {
   animation: none;
 }
@@ -45,6 +56,12 @@
 
 @keyframes route-fade-in {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-fade-out {
+  to {
     opacity: 0;
   }
 }
