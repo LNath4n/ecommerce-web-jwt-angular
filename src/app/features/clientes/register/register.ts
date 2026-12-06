@@ -1,17 +1,27 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ClientesService } from '@core/services/cliente/ClientesService';
 import { AlertaService } from '@core/services/modals/ModalsService';
 import { ErrorMensajesService } from '@core/services/errores/ErrorMensajesService';
 import { Router } from '@angular/router';
 
-type ErroresForm = { email?: string; password?: string };
+type CampoRegistro = 'email' | 'password';
+type ErroresForm = Partial<Record<CampoRegistro, string>>;
+
+const patronEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const validarEmail: ValidatorFn = control => {
+  const email = typeof control.value === 'string' ? control.value.trim() : '';
+  if (!email) return { required: true };
+  return patronEmail.test(email)
+    ? null
+    : { pattern: { requiredPattern: patronEmail.source, actualValue: control.value } };
+};
 
 @Component({
   selector: 'app-Register',
-  imports: [FormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
@@ -24,41 +34,35 @@ export class Register {
   // Ojo: "errores" ya es el signal de errores del formulario
   private mensajesError = inject(ErrorMensajesService);
 
-  email = '';
-  password = '';
+  readonly formulario = new FormGroup({
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [validarEmail],
+    }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72)],
+    }),
+  });
 
   errores = signal<ErroresForm>({});
   cargando = signal(false);
 
-  private validar(): boolean {
-    const nuevos: ErroresForm = {};
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!this.email?.trim()) {
-      nuevos.email = 'REGISTER_PAGE.ERRORS.EMAIL_REQUIRED';
-    } else if (!emailRegex.test(this.email.trim())) {
-      nuevos.email = 'REGISTER_PAGE.ERRORS.EMAIL_INVALID';
-    }
-
-    if (!this.password) {
-      nuevos.password = 'REGISTER_PAGE.ERRORS.PASSWORD_REQUIRED';
-    } else if (this.password.length < 8 || this.password.length > 72) {
-      nuevos.password = 'REGISTER_PAGE.ERRORS.PASSWORD_LENGTH';
-    }
-
-    this.errores.set(nuevos);
-    return Object.keys(nuevos).length === 0;
-  }
-
-  limpiarError(campo: 'email' | 'password') {
+  limpiarError(campo: CampoRegistro) {
     this.errores.update(e => ({ ...e, [campo]: undefined }));
   }
 
   registro() {
-    if (this.cargando() || !this.validar()) return;
-    this.cargando.set(true);
+    if (this.cargando()) return;
+    if (this.formulario.invalid) {
+      this.formulario.markAllAsTouched();
+      return;
+    }
 
-    this.clientesService.create({ email: this.email.trim(), password: this.password })
+    this.cargando.set(true);
+    const { email, password } = this.formulario.getRawValue();
+
+    this.clientesService.create({ email: email.trim(), password })
       .subscribe({
         next: () => {
           this.cargando.set(false);

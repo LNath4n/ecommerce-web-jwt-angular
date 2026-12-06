@@ -6,7 +6,7 @@ import {
   provideBrowserGlobalErrorListeners
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withViewTransitions } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
@@ -17,7 +17,7 @@ import { LANGUAGE_STORAGE_KEY, type AppLanguage } from './core/i18n/language';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withViewTransitions()),
     provideHttpClient(
       withInterceptors([authInterceptor])
     ),

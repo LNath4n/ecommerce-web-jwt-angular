@@ -1,5 +1,13 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { AuthService } from '@core/services/auth/auth';
@@ -20,9 +28,17 @@ import { LucideUser } from '@lucide/angular';
 
 type ContextoError = 'cargar' | 'guardar' | 'foto' | 'desactivar';
 
+const validarCambioContrasena: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const passwordActual = control.get('passwordVieja')?.value;
+  const passwordNueva = control.get('passwordNueva')?.value;
+  return typeof passwordNueva === 'string' && passwordNueva.length > 0 && !passwordActual
+    ? { currentPasswordRequired: true }
+    : null;
+};
+
 @Component({
   selector: 'app-verperfil',
-  imports: [FormsModule, LucideUser, TranslatePipe, PageHero],
+  imports: [ReactiveFormsModule, LucideUser, TranslatePipe, PageHero],
   styleUrl: './verperfil.css',
   templateUrl: './verperfil.html',
 })
@@ -44,12 +60,14 @@ export class Verperfil implements OnInit, OnDestroy {
   private urlFotoTemporal: string | null = null;
   private readonly maximoFotoBytes = 5 * 1024 * 1024;
 
-  email = signal('');
-  nombre = signal('');
-  telefono = signal('');
-  passwordVieja = signal('');
-  passwordNueva = signal('');
-  cerrarSesiones = signal(false);
+  readonly perfilForm = new FormGroup({
+    email: new FormControl('', { nonNullable: true, validators: [Validators.email] }),
+    nombre: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(100)] }),
+    telefono: new FormControl('', { nonNullable: true, validators: [Validators.pattern(/^[0-9]{10}$/)] }),
+    passwordVieja: new FormControl('', { nonNullable: true }),
+    passwordNueva: new FormControl('', { nonNullable: true, validators: [Validators.minLength(8)] }),
+    cerrarSesiones: new FormControl(false, { nonNullable: true }),
+  }, { validators: validarCambioContrasena });
 
   ngOnInit() {
     this.obtenerPerfil();
@@ -73,33 +91,30 @@ export class Verperfil implements OnInit, OnDestroy {
     });
   }
 
-  guardarCambios(form: NgForm) {
-    if (form.invalid) {
-      form.control.markAllAsTouched();
+  guardarCambios() {
+    if (this.perfilForm.invalid) {
+      this.perfilForm.markAllAsTouched();
       return;
     }
 
     const perfilActual = this.perfil();
     if (!perfilActual) return;
 
+    const { email: emailValue, nombre: nombreValue, telefono: telefonoValue,
+      passwordVieja, passwordNueva, cerrarSesiones } = this.perfilForm.getRawValue();
     const request: UpdateCustomerRequest = {};
-    const email = (this.email() ?? '').trim();
-    const nombre = (this.nombre() ?? '').trim();
-    const telefono = (this.telefono() ?? '').trim();
+    const email = emailValue.trim();
+    const nombre = nombreValue.trim();
+    const telefono = telefonoValue.trim();
     if (email && email !== perfilActual.email) request.email = email;
     if (nombre && nombre !== perfilActual.name) request.name = nombre;
     if (telefono && telefono !== perfilActual.phone) request.phone = telefono;
 
-    if (this.passwordNueva()) {
-      if (!this.passwordVieja()) {
-        this.alerta.advertencia(this.translate.instant('PROFILE.CURRENT_PASSWORD_REQUIRED'));
-        return;
-      }
-      request.currentPassword = this.passwordVieja();
-      request.newPassword = this.passwordNueva();
+    if (passwordNueva) {
+      request.currentPassword = passwordVieja;
+      request.newPassword = passwordNueva;
     }
 
-    const cerrarSesiones = this.cerrarSesiones();
     if (cerrarSesiones) request.closeSessions = true;
 
     if (Object.keys(request).length === 0) {
@@ -111,8 +126,7 @@ export class Verperfil implements OnInit, OnDestroy {
     this.clientesService.editarPerfil(request).subscribe({
       next: () => {
         if (cerrarSesiones) {
-          this.passwordVieja.set('');
-          this.passwordNueva.set('');
+          this.limpiarContrasenas();
           this.authService.clearToken();
           this.guardando.set(false);
           this.alerta.exito(this.translate.instant('PROFILE.SESSIONS_CLOSED_SUCCESS'));
@@ -120,8 +134,7 @@ export class Verperfil implements OnInit, OnDestroy {
           return;
         }
 
-        this.passwordVieja.set('');
-        this.passwordNueva.set('');
+        this.limpiarContrasenas();
         this.clientesService.obtenerPerfil().subscribe({
           next: perfil => {
             this.aplicarPerfil(perfil);
@@ -237,10 +250,20 @@ export class Verperfil implements OnInit, OnDestroy {
 
   private aplicarPerfil(perfil: PublicCustomerResponse) {
     this.perfil.set(perfil);
-    this.email.set(perfil.email);
-    this.nombre.set(perfil.name ?? '');
-    this.telefono.set(perfil.phone ?? '');
+    this.perfilForm.reset({
+      email: perfil.email,
+      nombre: perfil.name ?? '',
+      telefono: perfil.phone ?? '',
+      passwordVieja: '',
+      passwordNueva: '',
+      cerrarSesiones: false,
+    });
     this.authService.setClientePublico(perfil);
+  }
+
+  private limpiarContrasenas() {
+    this.perfilForm.controls.passwordVieja.reset('');
+    this.perfilForm.controls.passwordNueva.reset('');
   }
 
   private mostrarError(error: unknown, mensajePorDefecto: string, contexto?: ContextoError) {

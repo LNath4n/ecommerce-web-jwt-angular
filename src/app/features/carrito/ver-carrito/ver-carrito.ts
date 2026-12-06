@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { BehaviorSubject, catchError, of, switchMap } from 'rxjs';
+import { BehaviorSubject, catchError, map, of, switchMap } from 'rxjs';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LucideTrash2, LucidePackage } from '@lucide/angular';
 import { CarritosService } from '@core/services/carrito/CarritosService';
@@ -30,14 +30,17 @@ export class VerCarrito {
 
   // Cada .next() vuelve a pedir el carrito sin vaciar la pantalla mientras llega
   private recargar$ = new BehaviorSubject<void>(undefined);
+  private ordenProductos: number[] = [];
   errorCarga = signal<string | null>(null);
   carrito$ = this.recargar$.pipe(
     switchMap(() => {
       this.errorCarga.set(null);
       return this.carritoService.obtenerCarrito().pipe(
+        map(carrito => this.conservarOrden(carrito)),
         catchError(error => {
           // 404 = el cliente aún no tiene carrito: se trata como carrito vacío
           if (this.errores.tieneStatus(error, 404)) {
+            this.ordenProductos = [];
             return of(null);
           }
 
@@ -47,6 +50,22 @@ export class VerCarrito {
       );
     })
   );
+
+  private conservarOrden(carrito: CartResponse): CartResponse {
+    const posiciones = new Map<number, number>();
+    this.ordenProductos.forEach((productId, index) => posiciones.set(productId, index));
+
+    const items = [...carrito.items].sort((a, b) => {
+      const posicionA = posiciones.get(a.productId);
+      const posicionB = posiciones.get(b.productId);
+      if (posicionA === undefined) return posicionB === undefined ? 0 : 1;
+      if (posicionB === undefined) return -1;
+      return posicionA - posicionB;
+    });
+
+    this.ordenProductos = items.map(item => item.productId);
+    return { ...carrito, items };
+  }
 
   imagenFallida(productoId: number): boolean {
     return this.imagenesFallidas().has(productoId);

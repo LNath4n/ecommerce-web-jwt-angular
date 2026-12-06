@@ -137,7 +137,9 @@
     </nav>
     <!-- End Header/Navigation -->
 
-    <router-outlet />
+    <div class="routed-content">
+      <router-outlet />
+    </div>
 
     <!-- Barra inferior (solo mobile): lo principal -->
     <nav class="bottom-nav d-md-none" [attr.aria-label]="'NAV.MENU' | translate">

@@ -46,16 +46,15 @@
         <div class="col-12 col-lg-8 profile-details-column">
           <section class="profile-card">
             <h2 class="h4 section-title mb-4">{{ 'PROFILE.ACCOUNT_DETAILS' | translate }}</h2>
-            <form #perfilForm="ngForm" (ngSubmit)="guardarCambios(perfilForm)">
+            <form [formGroup]="perfilForm" (ngSubmit)="guardarCambios()">
               <div class="mb-3">
                 <label class="form-label" for="nombre">{{ 'PROFILE.NAME_OPTIONAL' | translate }}</label>
-                <input id="nombre" name="nombre" class="form-control" type="text"
-                  #nombreControl="ngModel" [ngModel]="nombre()" (ngModelChange)="nombre.set($event ?? '')"
-                  maxlength="100" [disabled]="guardando()"
-                  [class.is-invalid]="nombreControl.invalid && nombreControl.touched">
-                @if (nombreControl.invalid && nombreControl.touched) {
+                <input id="nombre" name="nombre" class="form-control" type="text" maxlength="100"
+                  formControlName="nombre" [disabled]="guardando()"
+                  [class.is-invalid]="perfilForm.controls.nombre.invalid && perfilForm.controls.nombre.touched">
+                @if (perfilForm.controls.nombre.invalid && perfilForm.controls.nombre.touched) {
                   <div class="invalid-feedback">
-                    @if (nombreControl.hasError('maxlength')) {
+                    @if (perfilForm.controls.nombre.hasError('maxlength')) {
                       {{ 'PROFILE.NAME_MAX_LENGTH' | translate }}
                     }
                   </div>
@@ -65,12 +64,12 @@
               <div class="mb-3">
                 <label class="form-label" for="email">{{ 'PROFILE.EMAIL_OPTIONAL' | translate }}</label>
                 <input id="email" name="email" class="form-control" type="email"
-                  #emailControl="ngModel" [ngModel]="email()" (ngModelChange)="email.set($event ?? '')"
                   [disabled]="guardando()"
-                  [class.is-invalid]="emailControl.invalid && emailControl.touched">
-                @if (emailControl.invalid && emailControl.touched) {
+                  formControlName="email"
+                  [class.is-invalid]="perfilForm.controls.email.invalid && perfilForm.controls.email.touched">
+                @if (perfilForm.controls.email.invalid && perfilForm.controls.email.touched) {
                   <div class="invalid-feedback">
-                    @if (emailControl.hasError('email')) {
+                    @if (perfilForm.controls.email.hasError('email')) {
                       {{ 'PROFILE.EMAIL_INVALID' | translate }}
                     }
                   </div>
@@ -80,12 +79,11 @@
               <div class="mb-4">
                 <label class="form-label" for="telefono">{{ 'PROFILE.PHONE_OPTIONAL' | translate }}</label>
                 <input id="telefono" name="telefono" class="form-control" type="tel"
-                  #telefonoControl="ngModel" [ngModel]="telefono()" (ngModelChange)="telefono.set($event ?? '')"
-                  pattern="[0-9]{10}" maxlength="10" inputmode="numeric" [disabled]="guardando()"
-                  [class.is-invalid]="telefonoControl.invalid && telefonoControl.touched">
-                @if (telefonoControl.invalid && telefonoControl.touched) {
+                  formControlName="telefono" maxlength="10" inputmode="numeric" [disabled]="guardando()"
+                  [class.is-invalid]="perfilForm.controls.telefono.invalid && perfilForm.controls.telefono.touched">
+                @if (perfilForm.controls.telefono.invalid && perfilForm.controls.telefono.touched) {
                   <div class="invalid-feedback">
-                    @if (telefonoControl.hasError('pattern')) {
+                    @if (perfilForm.controls.telefono.hasError('pattern')) {
                       {{ 'PROFILE.PHONE_INVALID' | translate }}
                     }
                   </div>
@@ -99,11 +97,9 @@
               <div class="mb-3">
                 <label class="form-label" for="passwordVieja">{{ 'PROFILE.CURRENT_PASSWORD' | translate }}</label>
                 <input id="passwordVieja" name="passwordVieja" class="form-control" type="password"
-                  #passwordViejaControl="ngModel" autocomplete="current-password" [ngModel]="passwordVieja()"
-                  (ngModelChange)="passwordVieja.set($event)" [required]="passwordNueva().length > 0"
-                  [disabled]="guardando()"
-                  [class.is-invalid]="passwordViejaControl.invalid && passwordViejaControl.touched">
-                @if (passwordViejaControl.invalid && passwordViejaControl.touched) {
+                  autocomplete="current-password" formControlName="passwordVieja" [disabled]="guardando()"
+                  [class.is-invalid]="perfilForm.hasError('currentPasswordRequired')">
+                @if (perfilForm.hasError('currentPasswordRequired')) {
                   <div class="invalid-feedback">{{ 'PROFILE.CURRENT_PASSWORD_REQUIRED' | translate }}</div>
                 }
               </div>
@@ -111,18 +107,16 @@
               <div class="mb-4">
                 <label class="form-label" for="passwordNueva">{{ 'PROFILE.NEW_PASSWORD' | translate }}</label>
                 <input id="passwordNueva" name="passwordNueva" class="form-control" type="password"
-                  #passwordNuevaControl="ngModel" autocomplete="new-password" [ngModel]="passwordNueva()"
-                  (ngModelChange)="passwordNueva.set($event)" minlength="8" [disabled]="guardando()"
-                  [class.is-invalid]="passwordNuevaControl.invalid && passwordNuevaControl.touched">
-                @if (passwordNuevaControl.invalid && passwordNuevaControl.touched) {
+                  autocomplete="new-password" formControlName="passwordNueva" [disabled]="guardando()"
+                  [class.is-invalid]="perfilForm.controls.passwordNueva.invalid && perfilForm.controls.passwordNueva.touched">
+                @if (perfilForm.controls.passwordNueva.invalid && perfilForm.controls.passwordNueva.touched) {
                   <div class="invalid-feedback">{{ 'PROFILE.NEW_PASSWORD_MIN_LENGTH' | translate }}</div>
                 }
               </div>
 
               <div class="form-check mb-4">
                 <input id="cerrarSesiones" name="cerrarSesiones" class="form-check-input" type="checkbox"
-                  [ngModel]="cerrarSesiones()" (ngModelChange)="cerrarSesiones.set($event)"
-                  [disabled]="guardando()">
+                  formControlName="cerrarSesiones" [disabled]="guardando()">
                 <label class="form-check-label" for="cerrarSesiones">
                   {{ 'PROFILE.CLOSE_ALL_SESSIONS' | translate }}
                 </label>
