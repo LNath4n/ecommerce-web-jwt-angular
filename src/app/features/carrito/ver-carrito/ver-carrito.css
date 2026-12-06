@@ -31,6 +31,34 @@
 }
 
 @media (min-width: 992px) {
+  .site-blocks-table table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .site-blocks-table .product-thumbnail {
+    width: 12%;
+  }
+
+  .site-blocks-table .product-name {
+    width: 32%;
+  }
+
+  .site-blocks-table .product-price,
+  .site-blocks-table .product-total {
+    width: 15%;
+    white-space: nowrap;
+  }
+
+  .site-blocks-table .product-quantity {
+    width: 16%;
+    white-space: nowrap;
+  }
+
+  .site-blocks-table .product-remove {
+    width: 10%;
+  }
+
   .site-blocks-table th,
   .site-blocks-table td {
     text-align: center;
@@ -43,8 +71,15 @@
 
   /* Quita el mb-3 de Bootstrap que subía el stepper */
   .site-blocks-table .quantity-container {
+    width: 120px;
+    max-width: 120px;
+    flex: 0 0 120px;
     margin: 0 auto !important;
   }
+}
+
+.site-blocks-table .quantity-amount {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
@@ -168,7 +203,9 @@
   }
 
   .site-blocks-table td.product-quantity .quantity-container {
-    max-width: 100% !important;
+    width: 120px;
+    max-width: 120px !important;
+    flex: 0 0 120px;
     margin-bottom: 0 !important;
   }
 
