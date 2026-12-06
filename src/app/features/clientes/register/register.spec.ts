@@ -69,8 +69,7 @@ describe('Register', () => {
   it('registro debe mostrar alerta de éxito cuando se crea la cuenta', () => {
     // Arrange: el mock devuelve un Observable que emite OK
     clientesServiceMock.create.mockReturnValue(of({})); //El simil de ThenReturn
-    component.email = 'test@correo.com';
-    component.password = '123456';
+    component.formulario.setValue({ email: 'test@correo.com', password: '12345678' });
 
     // Act
     component.registro();
@@ -78,7 +77,7 @@ describe('Register', () => {
     // Assert
     expect(clientesServiceMock.create).toHaveBeenCalledWith({
       email: 'test@correo.com',
-      password: '123456',
+      password: '12345678',
     });
     expect(alertaMock.exito).toHaveBeenCalledWith(
       'REGISTER_PAGE.SUCCESS_MESSAGE',
@@ -89,8 +88,7 @@ describe('Register', () => {
   it('registro debe mostrar alerta de error cuando falla la creación', () => {
     // Arrange: el mock devuelve un Observable que falla
     clientesServiceMock.create.mockReturnValue(throwError(() => new Error('fallo')));
-    component.email = 'test@correo.com';
-    component.password = '123456';
+    component.formulario.setValue({ email: 'test@correo.com', password: '12345678' });
 
     // Act
     component.registro();

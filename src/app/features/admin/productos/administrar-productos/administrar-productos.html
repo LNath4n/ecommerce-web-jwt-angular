@@ -21,31 +21,31 @@
             }
           </div>
 
-          <form (ngSubmit)="guardar()" #f="ngForm" autocomplete="off">
+          <form [formGroup]="productoForm" (ngSubmit)="guardar()" autocomplete="off">
 
             <div class="mb-3">
               <label class="form-label" for="sku">SKU *</label>
-              <input id="sku" name="sku" class="form-control" [(ngModel)]="form.sku" required />
+              <input id="sku" class="form-control" formControlName="sku" required />
             </div>
 
             <div class="mb-3">
               <label class="form-label" for="nombre">{{ 'ADMIN_PRODUCTS.NAME' | translate }} *</label>
-              <input id="nombre" name="name" class="form-control" [(ngModel)]="form.name" required />
+              <input id="nombre" class="form-control" formControlName="name" required />
             </div>
 
             <div class="mb-3">
               <label class="form-label" for="descripcion">{{ 'ADMIN_PRODUCTS.DESCRIPTION' | translate }}</label>
-              <input id="descripcion" name="description" class="form-control" [(ngModel)]="form.description" />
+              <input id="descripcion" class="form-control" formControlName="description" />
             </div>
 
             <div class="row g-3 mb-3">
               <div class="col-6">
                 <label class="form-label" for="plataforma">{{ 'ADMIN_PRODUCTS.PLATFORM' | translate }}</label>
-                <input id="plataforma" name="platform" class="form-control" [(ngModel)]="form.platform" />
+                <input id="plataforma" class="form-control" formControlName="platform" />
               </div>
               <div class="col-6">
                 <label class="form-label" for="tipo">{{ 'ADMIN_PRODUCTS.TYPE' | translate }} *</label>
-                <select id="tipo" name="type" class="form-select" [(ngModel)]="form.type" required>
+                <select id="tipo" class="form-select" formControlName="type" required>
                   @for (tipo of tiposProducto; track tipo) {
                   <option [value]="tipo">{{ ('ADMIN_PRODUCTS.TYPES.' + tipo) | translate }}</option>
                   }
@@ -56,11 +56,11 @@
             <div class="row g-3 mb-3">
               <div class="col-6">
                 <label class="form-label" for="region">{{ 'ADMIN_PRODUCTS.REGION' | translate }}</label>
-                <input id="region" name="region" class="form-control" [(ngModel)]="form.region" />
+                <input id="region" class="form-control" formControlName="region" />
               </div>
               <div class="col-6">
                 <label class="form-label" for="categoriaId">{{ 'ADMIN_PRODUCTS.CATEGORY' | translate }}</label>
-                <select id="categoriaId" name="categoryId" class="form-select" [(ngModel)]="form.categoryId">
+                <select id="categoriaId" class="form-select" formControlName="categoryId">
                   <option [ngValue]="null">{{ 'ADMIN_PRODUCTS.NO_CATEGORY' | translate }}</option>
                   @for (categoria of categorias(); track categoria.id) {
                   <option [ngValue]="categoria.id">{{ categoria.name }}</option>
@@ -73,11 +73,11 @@
               <div class="col-6">
                 <label class="form-label" for="valorNominal">{{ 'ADMIN_PRODUCTS.FACE_VALUE' | translate }}</label>
                 <input id="valorNominal" name="valorNominal" type="number" step="0.01" min="0" class="form-control"
-                  [(ngModel)]="form.faceValue" />
+                  formControlName="faceValue" />
               </div>
               <div class="col-6">
                 <label class="form-label" for="moneda">{{ 'ADMIN_PRODUCTS.CURRENCY' | translate }}</label>
-                <input id="moneda" name="currency" maxlength="3" class="form-control" [(ngModel)]="form.currency" />
+                <input id="moneda" maxlength="3" class="form-control" formControlName="currency" />
               </div>
             </div>
 
@@ -85,12 +85,12 @@
               <div class="col-6">
                 <label class="form-label" for="precioVenta">{{ 'ADMIN_PRODUCTS.SALE_PRICE' | translate }} *</label>
                 <input id="precioVenta" name="precioVenta" type="number" step="0.01" min="0" class="form-control"
-                  [(ngModel)]="form.salePrice" required />
+                  formControlName="salePrice" required />
               </div>
               <div class="col-6">
                 <label class="form-label" for="precioCosto">{{ 'ADMIN_PRODUCTS.COST_PRICE' | translate }}</label>
                 <input id="precioCosto" name="precioCosto" type="number" step="0.01" min="0" class="form-control"
-                  [(ngModel)]="form.costPrice" />
+                  formControlName="costPrice" />
               </div>
             </div>
 
@@ -98,12 +98,12 @@
               <label class="form-label" for="instruccionesCanje">
                 {{ 'ADMIN_PRODUCTS.REDEMPTION_INSTRUCTIONS' | translate }}
               </label>
-              <textarea id="instruccionesCanje" name="instruccionesCanje" class="form-control" rows="3"
-                [(ngModel)]="form.redemptionInstructions"></textarea>
+              <textarea id="instruccionesCanje" class="form-control" rows="3"
+                formControlName="redemptionInstructions"></textarea>
             </div>
 
             <div class="form-check mb-3">
-              <input id="activo" name="active" type="checkbox" class="form-check-input" [(ngModel)]="form.active" />
+              <input id="activo" type="checkbox" class="form-check-input" formControlName="active" />
               <label class="form-check-label" for="activo">{{ 'ADMIN_PRODUCTS.ACTIVE_PRODUCT' | translate }}</label>
             </div>
 
@@ -127,7 +127,7 @@
               }
             </div>
 
-            <button type="submit" class="btn btn-primary w-100" [disabled]="f.invalid">
+            <button type="submit" class="btn btn-primary w-100" [disabled]="productoForm.invalid">
               {{ (editandoId() !== null ? 'ADMIN_PRODUCTS.UPDATE' : 'ADMIN_PRODUCTS.CREATE') | translate }}
             </button>
 
@@ -260,15 +260,14 @@
             </span>
           </div>
 
-          <form class="row g-3 align-items-end mb-4" (ngSubmit)="guardarCategoria()" #formCategoria="ngForm">
+          <form class="row g-3 align-items-end mb-4" [formGroup]="categoriaForm" (ngSubmit)="guardarCategoria()">
             <div class="col-12">
               <label class="form-label" for="nombreCategoria">{{ 'ADMIN_PRODUCTS.CATEGORY_NAME' | translate }} *</label>
-              <input id="nombreCategoria" name="nombreCategoria" class="form-control"
-                [(ngModel)]="nombreCategoria" required />
+              <input id="nombreCategoria" class="form-control" formControlName="nombre" required />
             </div>
             <div class="col-12 d-flex gap-2">
               <button type="submit" class="btn btn-primary flex-grow-1"
-                [disabled]="formCategoria.invalid || categoriaGuardando()">
+                [disabled]="categoriaForm.invalid || categoriaGuardando()">
                 {{ (categoriaEditandoId() !== null ? 'ADMIN_PRODUCTS.CATEGORY_UPDATE' : 'ADMIN_PRODUCTS.CATEGORY_CREATE') | translate }}
               </button>
               @if (categoriaEditandoId() !== null) {

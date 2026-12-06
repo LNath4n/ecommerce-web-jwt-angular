@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -30,7 +31,16 @@ type ProductoEstado =
 
 @Component({
   selector: 'app-un-producto',
-  imports: [AsyncPipe, DatePipe, RouterLink, LucidePackage, LucideArrowLeft, TranslatePipe, PageHero],
+  imports: [
+    AsyncPipe,
+    DatePipe,
+    RouterLink,
+    LucidePackage,
+    LucideArrowLeft,
+    ReactiveFormsModule,
+    TranslatePipe,
+    PageHero,
+  ],
   templateUrl: './un-producto.html',
   styleUrl: './un-producto.css',
 })
@@ -65,8 +75,16 @@ export class UnProducto {
   readonly errorElegibilidad = signal(false);
   readonly enviandoResena = signal(false);
   readonly eliminandoResena = signal(false);
-  readonly calificacionResena = signal(5);
-  readonly comentarioResena = signal('');
+  readonly resenaForm = new FormGroup({
+    rating: new FormControl(5, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(1), Validators.max(5)],
+    }),
+    comment: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(1000)],
+    }),
+  });
   readonly puedeEnviarResena = computed(() => {
     const eligibility = this.elegibilidadResena();
     return this.miResena() !== null || (
@@ -109,12 +127,8 @@ export class UnProducto {
 
   actualizarCalificacion(value: number) {
     if (Number.isInteger(value) && value >= 1 && value <= 5) {
-      this.calificacionResena.set(value);
+      this.resenaForm.controls.rating.setValue(value);
     }
-  }
-
-  actualizarComentario(event: Event) {
-    this.comentarioResena.set((event.target as HTMLTextAreaElement).value);
   }
 
   cambiarPaginaResenas(delta: number) {
@@ -131,14 +145,19 @@ export class UnProducto {
 
   guardarResena(productId: number) {
     if (this.enviandoResena()) return;
+    if (this.resenaForm.invalid) {
+      this.resenaForm.markAllAsTouched();
+      return;
+    }
 
     const existing = this.miResena();
     const eligibility = this.elegibilidadResena();
     if (!existing && (!eligibility?.purchased || eligibility.alreadyReviewed)) return;
 
+    const { rating, comment } = this.resenaForm.getRawValue();
     const request = {
-      rating: this.calificacionResena(),
-      comment: this.comentarioResena().trim() || null,
+      rating,
+      comment: comment.trim() || null,
     };
     this.enviandoResena.set(true);
 
@@ -215,8 +234,7 @@ export class UnProducto {
     this.errorElegibilidad.set(false);
     this.enviandoResena.set(false);
     this.eliminandoResena.set(false);
-    this.calificacionResena.set(5);
-    this.comentarioResena.set('');
+    this.resenaForm.reset({ rating: 5, comment: '' });
   }
 
   private cargarResenas(productId: number) {
@@ -310,8 +328,10 @@ export class UnProducto {
 
   private establecerMiResena(review: ReviewResponse | null) {
     this.miResena.set(review);
-    this.calificacionResena.set(review?.rating ?? 5);
-    this.comentarioResena.set(review?.comment ?? '');
+    this.resenaForm.reset({
+      rating: review?.rating ?? 5,
+      comment: review?.comment ?? '',
+    });
   }
 
   agregarAlCarrito(idProducto: number) {

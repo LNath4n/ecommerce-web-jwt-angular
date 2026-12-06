@@ -6,11 +6,11 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-page-hero',
   imports: [TranslatePipe],
   template: `
-    <div class="hero">
+    <div class="hero page-hero">
       <div class="container">
         <div class="row justify-content-between">
           <div class="col-lg-7">
-            <div class="intro-excerpt">
+            <div class="intro-excerpt page-hero-copy">
               <h1>{{ titulo() | translate }}</h1>
               <ng-content />
             </div>

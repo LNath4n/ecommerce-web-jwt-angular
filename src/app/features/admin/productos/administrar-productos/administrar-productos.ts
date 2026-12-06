@@ -1,6 +1,6 @@
 import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   LucidePencil,
@@ -25,9 +25,26 @@ import { AlertaService } from '@core/services/modals/ModalsService';
 import { ComponenteConCambios } from '@core/guard/cambios-sin-guardar-guard';
 import { switchMap, of, catchError, throwError } from 'rxjs';
 
+type ProductFormControls = {
+  sku: FormControl<string>;
+  name: FormControl<string>;
+  description: FormControl<string | null>;
+  platform: FormControl<string | null>;
+  type: FormControl<ProductType>;
+  region: FormControl<string | null>;
+  faceValue: FormControl<number | null>;
+  currency: FormControl<string | null>;
+  salePrice: FormControl<number>;
+  costPrice: FormControl<number | null>;
+  redemptionInstructions: FormControl<string | null>;
+  active: FormControl<boolean>;
+  categoryId: FormControl<number | null>;
+};
+
 @Component({
   imports: [
     FormsModule,
+    ReactiveFormsModule,
     TranslatePipe,
     LucidePencil,
     LucideTrash2,
@@ -52,7 +69,9 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
   categoriaEditandoId = signal<number | null>(null);
   categoriaGuardando = signal(false);
   categoriaEliminandoId = signal<number | null>(null);
-  nombreCategoria = '';
+  readonly categoriaForm = new FormGroup({
+    nombre: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+  });
   private nombreCategoriaInicial = '';
   readonly tiposProducto: ProductType[] = [
     'GIFT_CARD',
@@ -63,8 +82,28 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
   ];
   editandoId = signal<number | null>(null);
 
-  form: ProductRequest = this.formularioVacio();
-  private inicial = JSON.stringify(this.form);
+  readonly productoForm = new FormGroup<ProductFormControls>({
+    sku: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    description: new FormControl<string | null>(null),
+    platform: new FormControl<string | null>(null),
+    type: new FormControl<ProductType>('GIFT_CARD', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    region: new FormControl<string | null>(null),
+    faceValue: new FormControl<number | null>(null, Validators.min(0)),
+    currency: new FormControl<string | null>(null, Validators.maxLength(3)),
+    salePrice: new FormControl(0, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(0)],
+    }),
+    costPrice: new FormControl<number | null>(null, Validators.min(0)),
+    redemptionInstructions: new FormControl<string | null>(null),
+    active: new FormControl(true, { nonNullable: true }),
+    categoryId: new FormControl<number | null>(null),
+  });
+  private inicial = JSON.stringify(this.productoForm.getRawValue());
 
   //  Imagen 
   private readonly maxBytesImagen = 5 * 1024 * 1024; // igual que spring.servlet.multipart.max-file-size
@@ -161,12 +200,18 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
   }
 
   guardar() {
+    if (this.productoForm.invalid) {
+      this.productoForm.markAllAsTouched();
+      return;
+    }
+
     const id = this.editandoId();
     const archivo = this.archivoImagen;
+    const request: ProductRequest = this.productoForm.getRawValue();
 
     const guardarDatos$ = id !== null
-      ? this.adminService.editar(id, this.form)
-      : this.adminService.crear(this.form);
+      ? this.adminService.editar(id, request)
+      : this.adminService.crear(request);
 
     guardarDatos$.pipe(
       switchMap(producto => {
@@ -176,7 +221,7 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
           catchError(err => {
             // El producto ya existe: pasa a modo edición para que reintentar no lo duplique
             this.editandoId.set(producto.id);
-            this.inicial = JSON.stringify(this.form);
+            this.inicial = JSON.stringify(this.productoForm.getRawValue());
             this.cargar();
             this.alerta.advertencia(this.translate.instant('ADMIN_PRODUCTS.IMAGE_UPLOAD_RETRY'));
             return throwError(() => err);
@@ -265,13 +310,18 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
   }
 
   hayCambiosSinGuardar(): boolean {
-    return JSON.stringify(this.form) !== this.inicial
+    return JSON.stringify(this.productoForm.getRawValue()) !== this.inicial
       || this.archivoImagen !== null
-      || this.nombreCategoria !== this.nombreCategoriaInicial;
+      || this.categoriaForm.controls.nombre.value !== this.nombreCategoriaInicial;
   }
 
   guardarCategoria() {
-    const nombre = this.nombreCategoria.trim();
+    if (this.categoriaForm.invalid) {
+      this.categoriaForm.markAllAsTouched();
+      return;
+    }
+
+    const nombre = this.categoriaForm.controls.nombre.value.trim();
     if (!nombre) {
       this.alerta.error(this.translate.instant('ADMIN_PRODUCTS.CATEGORY_NAME_REQUIRED'));
       return;
@@ -302,13 +352,13 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
 
   editarCategoria(categoria: CategoryOptionResponse) {
     this.categoriaEditandoId.set(categoria.id);
-    this.nombreCategoria = categoria.name;
+    this.categoriaForm.reset({ nombre: categoria.name });
     this.nombreCategoriaInicial = categoria.name;
   }
 
   cancelarEdicionCategoria() {
     this.categoriaEditandoId.set(null);
-    this.nombreCategoria = '';
+    this.categoriaForm.reset({ nombre: '' });
     this.nombreCategoriaInicial = '';
   }
 
@@ -333,8 +383,22 @@ export class AdministrarProductos implements OnInit, OnDestroy, ComponenteConCam
   }
 
   private reiniciarForm(valor: ProductRequest) {
-    this.form = valor;
-    this.inicial = JSON.stringify(valor);
+    this.productoForm.reset({
+      sku: valor.sku,
+      name: valor.name,
+      description: valor.description ?? null,
+      platform: valor.platform ?? null,
+      type: valor.type,
+      region: valor.region ?? null,
+      faceValue: valor.faceValue ?? null,
+      currency: valor.currency ?? null,
+      salePrice: valor.salePrice,
+      costPrice: valor.costPrice ?? null,
+      redemptionInstructions: valor.redemptionInstructions ?? null,
+      active: valor.active ?? true,
+      categoryId: valor.categoryId ?? null,
+    });
+    this.inicial = JSON.stringify(this.productoForm.getRawValue());
   }
 
   private reiniciarImagen(urlActual: string | null) {

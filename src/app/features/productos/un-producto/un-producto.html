@@ -180,24 +180,24 @@
           </button>
         </div>
         } @else if (puedeEnviarResena()) {
-        <form class="resena-form" (submit)="$event.preventDefault(); guardarResena(producto.id)">
+        <form class="resena-form" [formGroup]="resenaForm" (ngSubmit)="guardarResena(producto.id)">
           <h3>{{ (miResena() ? 'PRODUCT_DETAIL.EDIT_REVIEW' : 'PRODUCT_DETAIL.WRITE_REVIEW') | translate }}</h3>
           <span class="rating-label" id="review-rating-label">{{ 'PRODUCT_DETAIL.YOUR_RATING' | translate }}</span>
           <div class="rating-picker" role="group" aria-labelledby="review-rating-label">
+            <input type="hidden" formControlName="rating">
             @for (rating of [1, 2, 3, 4, 5]; track rating) {
             <button class="rating-star" type="button"
-              [class.selected]="rating <= calificacionResena()"
+              [class.selected]="rating <= resenaForm.controls.rating.value"
               [attr.aria-label]="'PRODUCT_DETAIL.SELECT_RATING' | translate: { rating }"
-              [attr.aria-pressed]="calificacionResena() === rating"
+              [attr.aria-pressed]="resenaForm.controls.rating.value === rating"
               (click)="actualizarCalificacion(rating)">★</button>
             }
-            <span class="rating-value">{{ calificacionResena() }} / 5</span>
+            <span class="rating-value">{{ resenaForm.controls.rating.value }} / 5</span>
           </div>
 
           <label for="review-comment">{{ 'PRODUCT_DETAIL.YOUR_COMMENT' | translate }}</label>
-          <textarea id="review-comment" rows="4" maxlength="1000"
-            [value]="comentarioResena()" (input)="actualizarComentario($event)"></textarea>
-          <small>{{ comentarioResena().length }} / 1000</small>
+          <textarea id="review-comment" rows="4" maxlength="1000" formControlName="comment"></textarea>
+          <small>{{ resenaForm.controls.comment.value.length }} / 1000</small>
 
           <div class="resena-form-actions">
             <button class="btn btn-primary" type="submit"

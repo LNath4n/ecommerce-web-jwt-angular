@@ -1,4 +1,4 @@
-<div class="register-page">
+<div class="routed-content register-page">
   <div class="row g-0 register-row">
 
     <!-- Formulario -->
@@ -7,38 +7,41 @@
         <h2 class="section-title mb-2">{{ 'REGISTER_PAGE.TITLE' | translate }}</h2>
         <p class="mb-4">{{ 'REGISTER_PAGE.SUBTITLE' | translate }}</p>
 
-        <div class="mb-3">
-          <label class="form-label" for="email">{{ 'REGISTER_PAGE.EMAIL' | translate }}</label>
-          <input id="email" type="email" class="form-control"
-            [class.is-invalid]="errores().email"
-            [placeholder]="'REGISTER_PAGE.EMAIL_PLACEHOLDER' | translate"
-            autocomplete="email" [(ngModel)]="email"
-            (ngModelChange)="limpiarError('email')" />
-          @if (errores().email; as msg) {
-            <div class="invalid-feedback">
-              {{ msg | translate }}
-            </div>
-          }
-        </div>
+        <form [formGroup]="formulario" (ngSubmit)="registro()">
+          <div class="mb-3">
+            <label class="form-label" for="email">{{ 'REGISTER_PAGE.EMAIL' | translate }}</label>
+            <input id="email" type="email" class="form-control"
+              [class.is-invalid]="(formulario.controls.email.invalid && formulario.controls.email.touched) || errores().email"
+              [placeholder]="'REGISTER_PAGE.EMAIL_PLACEHOLDER' | translate"
+              autocomplete="email" formControlName="email" (input)="limpiarError('email')" />
+            @if (errores().email; as msg) {
+              <div class="invalid-feedback">{{ msg | translate }}</div>
+            } @else if (formulario.controls.email.touched && formulario.controls.email.hasError('required')) {
+              <div class="invalid-feedback">{{ 'REGISTER_PAGE.ERRORS.EMAIL_REQUIRED' | translate }}</div>
+            } @else if (formulario.controls.email.touched && formulario.controls.email.hasError('pattern')) {
+              <div class="invalid-feedback">{{ 'REGISTER_PAGE.ERRORS.EMAIL_INVALID' | translate }}</div>
+            }
+          </div>
 
-        <div class="mb-4">
-          <label class="form-label" for="password">{{ 'REGISTER_PAGE.PASSWORD' | translate }}</label>
-          <input id="password" type="password" class="form-control"
-            [class.is-invalid]="errores().password"
-            [placeholder]="'REGISTER_PAGE.PASSWORD_PLACEHOLDER' | translate"
-            autocomplete="new-password" [(ngModel)]="password"
-            (ngModelChange)="limpiarError('password')"
-            (keyup.enter)="registro()" />
-          @if (errores().password; as msg) {
-            <div class="invalid-feedback">
-              {{ msg | translate }}
-            </div>
-          }
-        </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">{{ 'REGISTER_PAGE.PASSWORD' | translate }}</label>
+            <input id="password" type="password" class="form-control"
+              [class.is-invalid]="(formulario.controls.password.invalid && formulario.controls.password.touched) || errores().password"
+              [placeholder]="'REGISTER_PAGE.PASSWORD_PLACEHOLDER' | translate"
+              autocomplete="new-password" formControlName="password" (input)="limpiarError('password')" />
+            @if (errores().password; as msg) {
+              <div class="invalid-feedback">{{ msg | translate }}</div>
+            } @else if (formulario.controls.password.touched && formulario.controls.password.hasError('required')) {
+              <div class="invalid-feedback">{{ 'REGISTER_PAGE.ERRORS.PASSWORD_REQUIRED' | translate }}</div>
+            } @else if (formulario.controls.password.touched && (formulario.controls.password.hasError('minlength') || formulario.controls.password.hasError('maxlength'))) {
+              <div class="invalid-feedback">{{ 'REGISTER_PAGE.ERRORS.PASSWORD_LENGTH' | translate }}</div>
+            }
+          </div>
 
-        <button class="btn btn-primary w-100" [disabled]="cargando()" (click)="registro()">
-          {{ 'REGISTER_PAGE.SUBMIT' | translate }}
-        </button>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="cargando()">
+            {{ 'REGISTER_PAGE.SUBMIT' | translate }}
+          </button>
+        </form>
 
         <p class="text-center mt-4 mb-2">
           {{ 'REGISTER_PAGE.HAVE_ACCOUNT' | translate }}

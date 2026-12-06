@@ -1,1 +1,76 @@
 /* You can add global styles to this file, and also import other style files */
+.routed-content {
+  view-transition-name: routed-content;
+}
+
+.page-hero {
+  view-transition-name: page-hero;
+}
+
+.page-hero-copy {
+  view-transition-name: page-hero-copy;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page-hero),
+::view-transition-new(page-hero) {
+  animation: none;
+}
+
+::view-transition-old(page-hero-copy) {
+  animation: 140ms ease-out both hero-copy-fade-out;
+}
+
+::view-transition-new(page-hero-copy) {
+  animation: 200ms ease-in both hero-copy-fade-in;
+}
+
+::view-transition-old(routed-content) {
+  animation: 140ms ease-out both route-fade-out;
+}
+
+::view-transition-new(routed-content) {
+  animation: 200ms ease-in both route-fade-in;
+}
+
+@keyframes route-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-copy-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-copy-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(page-hero),
+  ::view-transition-old(page-hero),
+  ::view-transition-new(page-hero),
+  ::view-transition-group(page-hero-copy),
+  ::view-transition-old(page-hero-copy),
+  ::view-transition-new(page-hero-copy),
+  ::view-transition-group(routed-content),
+  ::view-transition-old(routed-content),
+  ::view-transition-new(routed-content) {
+    animation: none !important;
+  }
+}
