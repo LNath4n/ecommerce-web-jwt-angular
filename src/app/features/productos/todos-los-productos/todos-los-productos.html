@@ -1,7 +1,10 @@
 <!-- Start Hero Section -->
 <app-page-hero titulo="PRODUCTS_PAGE.TITLE">
   @if (isLoggedIn() && nombreUsuario()) {
-  <p>{{ 'PRODUCTS_PAGE.GREETING_USER' | translate: { name: nombreUsuario() } }}</p>
+  <p class="user-greeting"><span>{{ 'PRODUCTS_PAGE.GREETING_USER_PREFIX' | translate }}</span><span
+      class="user-greeting-name" [title]="nombreUsuario()">{{ nombreUsuario() }}</span><span>{{
+      'PRODUCTS_PAGE.GREETING_USER_SUFFIX' | translate }}</span>
+  </p>
   } @else {
   <p>{{ 'PRODUCTS_PAGE.GREETING_GUEST' | translate }}</p>
   }
@@ -60,15 +63,20 @@
             }
           </div>
 
-          <h3 class="product-title">{{ producto.name }}</h3>
-          <p class="mb-1 product-description">{{ producto.description || '' }}</p>
-          <p class="mb-1 product-meta">
+          <h3 class="product-title" [title]="producto.name">{{ producto.name }}</h3>
+          <p class="product-description" [title]="producto.description || ''">
+            {{ (producto.description || '') | slice:0:60 }}{{ (producto.description?.length ?? 0) > 60 ? '...' : '' }}
+          </p>
+          <p class="mb-1 product-meta"
+            [title]="(producto.platform || producto.type) + ' · ' + (producto.region || ('PRODUCTS_PAGE.GLOBAL' | translate))">
             {{ producto.platform || producto.type }} · {{ producto.region || ('PRODUCTS_PAGE.GLOBAL' | translate) }}
           </p>
           <p class="mb-1 product-meta">
             {{ 'PRODUCTS_PAGE.STOCK' | translate }}: {{ producto.stock }}
           </p>
-          <strong class="product-price">${{ producto.salePrice }}</strong>
+          <strong class="product-price">
+            <span class="product-price-currency">$</span>{{ producto.salePrice | number:'1.2-2' }}
+          </strong>
 
           <button type="button" class="icon-cross" [class.exito]="CarritoIdSuccess() === producto.id"
             [attr.aria-label]="'PRODUCTS_PAGE.ADD_TO_CART' | translate"

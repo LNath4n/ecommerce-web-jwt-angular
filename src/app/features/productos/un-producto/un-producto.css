@@ -295,3 +295,39 @@
     transition: none;
   }
 }
+
+.detalle-marca {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-detail-title {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.section-title,
+.detalle-datos + p,
+.product-section section p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.detalle-datos div {
+  gap: 1rem;
+}
+
+.detalle-datos dt {
+  flex-shrink: 0;
+}
+
+.detalle-datos dd {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}

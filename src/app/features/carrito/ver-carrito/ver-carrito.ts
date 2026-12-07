@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { BehaviorSubject, catchError, map, of, switchMap } from 'rxjs';
@@ -9,16 +9,16 @@ import { AlertaService } from '@core/services/modals/ModalsService';
 import { ErrorMensajesService, OpcionesError } from '@core/services/errores/ErrorMensajesService';
 import { reglasStock } from '@core/services/errores/reglas-error';
 import { CartResponse } from '@core/models/carrito/carritoModels';
-import {PageHero} from '../../layout/page-hero/page-hero';
+import { PageHero } from '../../layout/page-hero/page-hero';
 type ItemCarrito = CartResponse['items'][number];
 
 @Component({
   selector: 'app-ver-carrito',
-  imports: [CommonModule, LucideTrash2, LucidePackage, TranslatePipe,PageHero],
+  imports: [CommonModule, LucideTrash2, LucidePackage, TranslatePipe, PageHero],
   templateUrl: './ver-carrito.html',
   styleUrl: './ver-carrito.css',
 })
-export class VerCarrito {
+export class VerCarrito implements OnDestroy {
   private carritoService = inject(CarritosService);
   private alerta = inject(AlertaService);
   private router = inject(Router);
@@ -27,6 +27,10 @@ export class VerCarrito {
 
   // IDs de productos cuya imagen no cargó (se muestra el ícono de paquete)
   private imagenesFallidas = signal<Set<number>>(new Set());
+
+  // Un temporizador por producto para el debounce de la cantidad
+  private temporizadores = new Map<number, ReturnType<typeof setTimeout>>();
+  private readonly debounceMs = 700;
 
   // Cada .next() vuelve a pedir el carrito sin vaciar la pantalla mientras llega
   private recargar$ = new BehaviorSubject<void>(undefined);
@@ -50,6 +54,11 @@ export class VerCarrito {
       );
     })
   );
+
+  ngOnDestroy() {
+    this.temporizadores.forEach(clearTimeout);
+    this.temporizadores.clear();
+  }
 
   private conservarOrden(carrito: CartResponse): CartResponse {
     const posiciones = new Map<number, number>();
@@ -78,14 +87,67 @@ export class VerCarrito {
   cambiarCantidad(item: ItemCarrito, delta: number) {
     const nueva = item.quantity + delta;
     if (nueva < 1) return;
+    this.actualizarCantidad(item, nueva);
+  }
 
-    const request = { productId: item.productId, quantity: nueva };
+  // Se dispara en cada tecla; solo "agenda" la validación
+  programarEdicion(item: ItemCarrito, event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    clearTimeout(this.temporizadores.get(item.productId));
+    this.temporizadores.set(
+      item.productId,
+      setTimeout(() => {
+        this.temporizadores.delete(item.productId);
+        this.editarCantidad(item, input);
+      }, this.debounceMs)
+    );
+  }
+
+  private async editarCantidad(item: ItemCarrito, input: HTMLInputElement) {
+    const texto = input.value.trim();
+
+    // Solo enteros no negativos: rechaza strings, negativos, decimales y vacío
+    if (!/^\d+$/.test(texto)) {
+      input.value = String(item.quantity);
+      return;
+    }
+
+    const nueva = Number(texto);
+
+    if (nueva === 0) {
+      const confirmada = await this.alerta.solicitarConfirmacion(
+        this.translate.instant('CART.REMOVE_CONFIRM_TITLE'),
+        this.translate.instant('CART.REMOVE_CONFIRM_TEXT', { name: item.name }),
+        this.translate.instant('CART.REMOVE')
+      );
+
+      if (confirmada) {
+        this.eliminar(item.productId);
+      } else {
+        input.value = String(item.quantity);
+      }
+      return;
+    }
+
+    if (nueva === item.quantity) {
+      input.value = String(item.quantity); // normaliza "007" -> "7"
+      return;
+    }
+
+    this.actualizarCantidad(item, nueva, input);
+  }
+
+  private actualizarCantidad(item: ItemCarrito, cantidad: number, input?: HTMLInputElement) {
+    const request = { productId: item.productId, quantity: cantidad };
 
     this.carritoService.actualizar(request).subscribe({
       next: () => this.recargar$.next(),
       error: error => {
+        // Si falla (ej. sin stock), regresamos el input a la cantidad anterior
+        if (input) input.value = String(item.quantity);
+
         this.alerta.error(this.errores.resolver(error, this.opcionesError('CART.UPDATE_QUANTITY_ERROR')));
-        // Si el producto o el carrito ya no existen, refrescamos para mostrar el estado real
         if (this.errores.tieneStatus(error, 404)) {
           this.recargar$.next();
         }

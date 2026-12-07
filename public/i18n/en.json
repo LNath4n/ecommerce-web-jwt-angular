@@ -29,6 +29,8 @@
     "GLOBAL": "Global",
     "GREETING_GUEST": "Welcome to FerreViky! Find your favorite products.",
     "GREETING_USER": "Hi, {{name}}! Find your favorite products.",
+    "GREETING_USER_PREFIX": "Hi, ",
+    "GREETING_USER_SUFFIX": "! Find your favorite products.",
     "LOADING_MORE": "Loading more products...",
     "LOAD_ERROR": "Could not load products. Check your connection and try again.",
     "RETRY": "Try again",
@@ -130,12 +132,14 @@
   },
   "LOGIN_PAGE": {
     "EMAIL_NOT_VERIFIED": "Your email is not verified yet. Check your inbox or request a new link.",
-"RESEND_VERIFICATION": "Resend verification email",
-"RESEND_SUCCESS": "If the account exists and isn't verified, we sent a new email.",
+    "ACCOUNT_DISABLED": "This account has been disabled. Contact support if you think this is a mistake.",
+    "RESEND_VERIFICATION": "Resend verification email",
+    "RESEND_SUCCESS": "If the account exists and isn't verified, we sent a new email.",
     "BACK": "Back",
     "EMAIL": "Email",
     "EMAIL_PLACEHOLDER": "name@example.com",
     "ERROR": "Could not log in. Please try again later.",
+    "FORGOT_PASSWORD": "Forgot your password?",
     "INVALID_CREDENTIALS": "Incorrect email or password.",
     "NO_ACCOUNT": "Don't have an account?",
     "PASSWORD": "Password",
@@ -149,6 +153,9 @@
     "TITLE": "Welcome",
     "VIEW_PRODUCTS": "View products",
     "ERRORS": {
+      "EMAIL_REQUIRED": "Enter your email address",
+      "EMAIL_INVALID": "Enter a valid email address",
+      "PASSWORD_REQUIRED": "Enter your password",
       "NETWORK": "Could not connect to the server. Check your connection.",
       "BAD_REQUEST": "The submitted data is not valid.",
       "SERVER": "A server error occurred. Please try again later.",
@@ -157,6 +164,8 @@
     }
   },
   "REGISTER_PAGE": {
+    "SUCCESS_TITLE": "Account created!",
+    "SUCCESS_MESSAGE": "We sent you an email to verify your account. Check your inbox (and spam folder) and click the link so you can sign in.",
     "BACK": "Back",
     "EMAIL": "Email",
     "EMAIL_PLACEHOLDER": "name@example.com",
@@ -169,8 +178,6 @@
     "PROMO": "Join us and find everything for your home and projects. Creating an account takes less than a minute.",
     "SUBMIT": "Create account",
     "SUBTITLE": "Sign up to save your cart and profile.",
-    "SUCCESS_MESSAGE": "You can now log in.",
-    "SUCCESS_TITLE": "Account created!",
     "TITLE": "Create your account",
     "VIEW_PRODUCTS": "View products",
     "ERRORS": {
@@ -180,6 +187,41 @@
       "PASSWORD_REQUIRED": "Enter a password.",
       "PASSWORD_INVALID": "The password is not valid."
     }
+  },
+  "FORGOT_PASSWORD": {
+    "TITLE": "Reset your password",
+    "SUBTITLE": "Enter the email address linked to your account and we'll send you a reset link.",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "EMAIL_REQUIRED": "Enter your email address.",
+    "EMAIL_INVALID": "Enter a valid email address.",
+    "EMAIL_TOO_LONG": "Email cannot exceed 254 characters.",
+    "SUBMIT": "Send reset link",
+    "SUBMITTING": "Sending...",
+    "SUCCESS_TITLE": "Check your email",
+    "SUCCESS_MESSAGE": "If an account is associated with that email, you'll receive a password reset link.",
+    "GO_TO_LOGIN": "Back to log in",
+    "ERROR": "Could not request the reset link. Please try again later."
+  },
+  "RESET_PASSWORD": {
+    "TITLE": "Create a new password",
+    "SUBTITLE": "Choose a password between 8 and 72 characters.",
+    "PASSWORD": "New password",
+    "PASSWORD_PLACEHOLDER": "Enter your new password",
+    "PASSWORD_REQUIRED": "Enter a password.",
+    "PASSWORD_LENGTH": "Password must be between 8 and 72 characters.",
+    "CLOSE_SESSIONS": "Sign out of all my sessions",
+    "CLOSE_SESSIONS_HELP": "All active sessions, including this one, will be invalidated. You will need to log in again.",
+    "SUBMIT": "Reset password",
+    "SUBMITTING": "Saving...",
+    "SUCCESS_TITLE": "Password updated",
+    "SUCCESS_MESSAGE": "You can now log in with your new password.",
+    "INVALID_TOKEN": "This link is invalid, expired, or has already been used. Request a new one to continue.",
+    "NO_TOKEN_TITLE": "Incomplete link",
+    "NO_TOKEN_MESSAGE": "We couldn't find the reset token in this link.",
+    "REQUEST_LINK": "Request another link",
+    "GO_TO_LOGIN": "Back to log in",
+    "ERROR": "Could not reset the password. Please try again later."
   },
   "PROFILE": {
     "ACCOUNT_DETAILS": "Account details",
@@ -245,6 +287,9 @@
     }
   },
   "CART": {
+    "REMOVE_CONFIRM_TITLE": "Remove product?",
+    "REMOVE_CONFIRM_TEXT": "Do you want to remove {{name}} from your cart?",
+    "MAX_CHANGE": "You can only change up to {{max}} units per update",
     "CART_TOTAL": "Cart total",
     "DECREASE_QUANTITY": "Decrease quantity",
     "EMPTY_MESSAGE": "Add products to see them here.",
@@ -467,18 +512,24 @@
     "SERVER": "A server error occurred. Please try again later."
   },
   "VERIFY_EMAIL": {
-  "PROMO": "You're one step away from shopping at FerreViky.",
-  "VIEW_PRODUCTS": "View products",
-  "LOADING_TITLE": "Verifying your email",
-  "LOADING_MESSAGE": "Just a moment, please...",
-  "SUCCESS_TITLE": "Email verified!",
-  "SUCCESS_MESSAGE": "Your account is now active. You can log in.",
-  "GO_TO_LOGIN": "Go to login",
-  "ERROR_TITLE": "We couldn't verify your email",
-  "INVALID_TOKEN": "The link is invalid, has expired, or has already been used. Log in to receive a new one.",
-  "GENERIC_ERROR": "An unexpected error occurred. Please try again later.",
-  "NO_TOKEN_TITLE": "Incomplete link",
-  "NO_TOKEN_MESSAGE": "We couldn't find the verification code in the link. Make sure you copied it completely.",
-  "BACK": "Back to home"
-}
+    "PROMO": "You're one step away from shopping at FerreViky.",
+    "VIEW_PRODUCTS": "View products",
+    "LOADING_TITLE": "Verifying your email",
+    "LOADING_MESSAGE": "Just a moment, please...",
+    "SUCCESS_TITLE": "Email verified!",
+    "SUCCESS_MESSAGE": "Your account is now active. You can log in.",
+    "GO_TO_LOGIN": "Go to login",
+    "ERROR_TITLE": "We couldn't verify your email",
+    "INVALID_TOKEN": "The link is invalid, has expired, or has already been used. Log in to receive a new one.",
+    "GENERIC_ERROR": "An unexpected error occurred. Please try again later.",
+    "NO_TOKEN_TITLE": "Incomplete link",
+    "NO_TOKEN_MESSAGE": "We couldn't find the verification code in the link. Make sure you copied it completely.",
+    "BACK": "Back to home"
+  },
+  "ALERTS": {
+    "SUCCESS_TITLE": "Done!",
+    "ERROR_TITLE": "Oops...",
+    "WARNING_TITLE": "Heads up",
+    "CONFIRM": "Confirm"
+  }
 }

@@ -68,7 +68,7 @@ export class Register {
           this.cargando.set(false);
           this.alerta.exito(
             this.translate.instant('REGISTER_PAGE.SUCCESS_MESSAGE'),
-            this.translate.instant('REGISTER_PAGE.SUCCESS_TITLE')
+            this.translate.instant('REGISTER_PAGE.SUCCESS_TITLE'),8000
           );
         },
         error: (error: HttpErrorResponse) => {

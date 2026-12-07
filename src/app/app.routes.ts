@@ -2,14 +2,17 @@ import { Routes } from '@angular/router';
 import { authGuard } from '@core/guard/auth.guard';
 import { adminGuard } from '@core/guard/admin.guard';
 import { cambiosSinGuardarGuard } from '@core/guard/cambios-sin-guardar-guard';
+import { clearSessionGuard } from '@core/guard/clear-session.guard';
 export const routes: Routes = [
   {
     path: 'login',
+    canActivate: [clearSessionGuard],
     loadComponent: () => import('./features/clientes/login/login')
       .then(m => m.Login)
   },
   {
     path: 'registro',
+    canActivate: [clearSessionGuard],
     loadComponent: () => import('./features/clientes/register/register')
       .then(m => m.Register)
   },
@@ -17,6 +20,16 @@ export const routes: Routes = [
     path: 'verify-email',
     loadComponent: () => import('./features/clientes/verificar-correo/verificar-correo')
       .then(m => m.VerificarCorreo)
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () => import('./features/clientes/forgot-password/forgot-password')
+      .then(m => m.ForgotPassword)
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () => import('./features/clientes/reset-password/reset-password')
+      .then(m => m.ResetPassword)
   },
   {
     path: '',

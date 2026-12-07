@@ -59,7 +59,8 @@
                         [attr.aria-label]="'CART.DECREASE_QUANTITY' | translate" [disabled]="item.quantity <= 1"
                         (click)="cambiarCantidad(item, -1)">&minus;</button>
                     </div>
-                    <input type="text" class="form-control text-center quantity-amount" [value]="item.quantity" readonly
+                    <input type="text" inputmode="numeric" class="form-control text-center quantity-amount"
+                      [value]="item.quantity" (input)="programarEdicion(item, $event)"
                       [attr.aria-label]="'CART.QUANTITY' | translate">
                     <div class="input-group-append">
                       <button class="btn btn-outline-black increase" type="button"
@@ -75,8 +76,7 @@
                 <td class="product-remove" [attr.data-label]="'CART.REMOVE' | translate"
                   [attr.aria-label]="'CART.REMOVE' | translate">
                   <button type="button" class="btn-quitar-carrito"
-                    [attr.aria-label]="'CART.REMOVE_FROM_CART' | translate"
-                    (click)="eliminar(item.productId)">
+                    [attr.aria-label]="'CART.REMOVE_FROM_CART' | translate" (click)="eliminar(item.productId)">
                     <svg lucideTrash2 color="#fff" [size]="16"></svg>
                   </button>
                 </td>
