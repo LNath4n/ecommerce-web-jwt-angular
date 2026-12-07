@@ -1,13 +1,16 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { environment } from '@environments/environment';
 import {
   AuthResponse,
   CustomerCreatedResponse,
   CustomerLoginRequest,
+  ForgotPasswordRequest,
   PublicCustomerResponse,
   ResendVerificationRequest,
+  ResetPasswordRequest,
   UpdateCustomerRequest,
   VerifyEmailRequest,
 } from '@core/models/cliente/clienteModels';
@@ -16,6 +19,7 @@ import {
 export class ClientesService {
   private url = `${environment.apiUrl}/auth`;
   private clientesUrl = `${environment.apiUrl}/customer`;
+  private readonly translate = inject(TranslateService);
 
   constructor(private http: HttpClient) {}
 
@@ -25,7 +29,9 @@ export class ClientesService {
 
   // 201 -> { email }. Ya no devuelve token: hay que verificar el correo antes de loguearse
   create(dto: CustomerLoginRequest): Observable<CustomerCreatedResponse> {
-    return this.http.post<CustomerCreatedResponse>(this.url, dto);
+    return this.http.post<CustomerCreatedResponse>(this.url, dto, {
+      headers: this.languageHeaders(),
+    });
   }
 
   // 204 sin body
@@ -37,7 +43,20 @@ export class ClientesService {
   // 202 sin body (siempre responde igual, exista o no el correo)
   resendVerification(email: string): Observable<void> {
     const body: ResendVerificationRequest = { email };
-    return this.http.post<void>(`${this.url}/resend-verification`, body);
+    return this.http.post<void>(`${this.url}/resend-verification`, body, {
+      headers: this.languageHeaders(),
+    });
+  }
+
+  forgotPassword(email: string): Observable<void> {
+    const body: ForgotPasswordRequest = { email };
+    return this.http.post<void>(`${this.url}/forgot-password`, body, {
+      headers: this.languageHeaders(),
+    });
+  }
+
+  resetPassword(request: ResetPasswordRequest): Observable<void> {
+    return this.http.post<void>(`${this.url}/reset-password`, request);
   }
 
   obtenerPerfil(): Observable<PublicCustomerResponse> {
@@ -60,5 +79,11 @@ export class ClientesService {
 
   quitarFoto(): Observable<PublicCustomerResponse> {
     return this.http.delete<PublicCustomerResponse>(`${this.clientesUrl}/photo`);
+  }
+
+  private languageHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      'Accept-Language': this.translate.getCurrentLang() ?? 'en',
+    });
   }
 }

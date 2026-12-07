@@ -12,8 +12,12 @@
 
     <!-- Título arriba de la foto (solo celular/tablet) -->
     <div class="d-lg-none">
-      <span class="detalle-marca">{{ producto.platform || producto.type }}</span>
-      <h2 class="section-title mb-3">{{ producto.name }}</h2>
+      <span class="detalle-marca" [title]="producto.platform || producto.type">
+        {{ producto.platform || producto.type }}
+      </span>
+      <h2 class="section-title product-detail-title mb-3" [title]="producto.name">
+        {{ producto.name }}
+      </h2>
       <strong class="product-price detalle-precio">${{ producto.salePrice }}</strong>
       <small class="d-block mb-3">{{ 'PRODUCT_DETAIL.SALE_PRICE' | translate }}</small>
     </div>
@@ -39,8 +43,12 @@
       <!-- Información -->
       <div class="col-12 col-lg-6">
         <div class="d-none d-lg-block">
-          <span class="detalle-marca">{{ producto.platform || producto.type }}</span>
-          <h2 class="section-title mb-3">{{ producto.name }}</h2>
+          <span class="detalle-marca" [title]="producto.platform || producto.type">
+            {{ producto.platform || producto.type }}
+          </span>
+          <h2 class="section-title product-detail-title mb-3" [title]="producto.name">
+            {{ producto.name }}
+          </h2>
           <strong class="product-price detalle-precio">${{ producto.salePrice }}</strong>
           <small class="d-block mb-4">{{ 'PRODUCT_DETAIL.SALE_PRICE' | translate }}</small>
         </div>
@@ -89,12 +97,12 @@
         </dl>
 
         @if (producto.description) {
-        <p class="mb-4">{{ producto.description }}</p>
+        <p class="mb-4" [title]="producto.description">{{ producto.description }}</p>
         }
         @if (producto.redemptionInstructions) {
         <section class="mb-4">
           <h3 class="h6">{{ 'PRODUCT_DETAIL.REDEMPTION_INSTRUCTIONS' | translate }}</h3>
-          <p>{{ producto.redemptionInstructions }}</p>
+          <p [title]="producto.redemptionInstructions">{{ producto.redemptionInstructions }}</p>
         </section>
         }
 

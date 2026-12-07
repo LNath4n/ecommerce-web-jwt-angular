@@ -11,10 +11,10 @@ import { AuthService } from '@core/services/auth/auth';
 import { ProductOrder, PublicProductResponse } from '@core/models/producto/productoModels';
 import { AlertaService } from '@core/services/modals/ModalsService';
 import {PageHero} from '../../layout/page-hero/page-hero';
-
+import{SlicePipe, DecimalPipe} from '@angular/common';
 @Component({
   selector: 'app-todos-los-productos',
-  imports: [CommonModule, FormsModule, LucideSearch, LucidePackage, TranslatePipe,LucideCheck, PageHero],
+  imports: [CommonModule, FormsModule, LucideSearch, LucidePackage, TranslatePipe,LucideCheck, PageHero, SlicePipe, DecimalPipe],
   templateUrl: './todos-los-productos.html',
   styleUrl: './todos-los-productos.css',
 })

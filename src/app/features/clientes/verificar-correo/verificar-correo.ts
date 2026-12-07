@@ -3,11 +3,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ClientesService } from '@core/services/cliente/ClientesService'; // ajusta el path
 import { ErrorMensajesService } from '@core/services/errores/ErrorMensajesService';
+import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher';
 
 type EstadoVerificacion = 'cargando' | 'exito' | 'error' | 'sinToken';
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, LanguageSwitcher],
   selector: 'app-verificar-correo',
   styleUrl: './verificar-correo.css',
   templateUrl: './verificar-correo.html',

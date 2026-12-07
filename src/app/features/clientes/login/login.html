@@ -14,24 +14,40 @@
 
     <!-- Formulario -->
     <div class="col-12 col-lg-6 login-form-wrap">
-      <div class="login-form">
+      <form class="login-form" [formGroup]="formulario" (ngSubmit)="login()" novalidate>
         <h2 class="section-title mb-2">{{ 'LOGIN_PAGE.TITLE' | translate }}</h2>
         <p class="mb-4">{{ 'LOGIN_PAGE.SUBTITLE' | translate }}</p>
 
         <div class="mb-3">
           <label class="form-label" for="email">{{ 'LOGIN_PAGE.EMAIL' | translate }}</label>
-          <input id="email" type="email" class="form-control" [placeholder]="'LOGIN_PAGE.EMAIL_PLACEHOLDER' | translate"
-            autocomplete="email" [(ngModel)]="email" />
+          <input id="email" type="email" class="form-control" formControlName="email"
+            [class.is-invalid]="invalido('email')"
+            [placeholder]="'LOGIN_PAGE.EMAIL_PLACEHOLDER' | translate"
+            autocomplete="email" />
+          @if (invalido('email')) {
+          <div class="invalid-feedback">{{ mensajeError('email') | translate }}</div>
+          }
         </div>
 
         <div class="mb-4">
           <label class="form-label" for="password">{{ 'LOGIN_PAGE.PASSWORD' | translate }}</label>
-          <input id="password" type="password" class="form-control"
-            [placeholder]="'LOGIN_PAGE.PASSWORD_PLACEHOLDER' | translate" autocomplete="current-password"
-            [(ngModel)]="password" (keyup.enter)="login()" />
+          <input id="password" type="password" class="form-control" formControlName="password"
+            [class.is-invalid]="invalido('password')"
+            [placeholder]="'LOGIN_PAGE.PASSWORD_PLACEHOLDER' | translate"
+            autocomplete="current-password" />
+          @if (invalido('password')) {
+          <div class="invalid-feedback">{{ mensajeError('password') | translate }}</div>
+          }
+          <p class="text-end mt-2 mb-0">
+            <a class="more" style="cursor: pointer" (click)="irRecuperarContrasena()">
+              {{ 'LOGIN_PAGE.FORGOT_PASSWORD' | translate }}
+            </a>
+          </p>
         </div>
 
-        <button class="btn btn-primary w-100" (click)="login()">{{ 'LOGIN_PAGE.SUBMIT' | translate }}</button>
+        <button class="btn btn-primary w-100" type="submit" [disabled]="cargando()">
+          {{ 'LOGIN_PAGE.SUBMIT' | translate }}
+        </button>
 
         @if (correoNoVerificado()) {
         <div class="alert alert-warning mt-3 mb-0 text-center" role="alert">
@@ -45,13 +61,12 @@
 
         <p class="text-center mt-4 mb-2">
           {{ 'LOGIN_PAGE.NO_ACCOUNT' | translate }}
-          <a class="more" style="cursor: pointer" (click)="irRegistro()">{{ 'LOGIN_PAGE.REGISTER_LINK' | translate
-            }}</a>
+          <a class="more" style="cursor: pointer" (click)="irRegistro()">{{ 'LOGIN_PAGE.REGISTER_LINK' | translate }}</a>
         </p>
         <p class="text-center mb-0">
           <a class="more" style="cursor: pointer" (click)="regresar()">{{ 'LOGIN_PAGE.BACK' | translate }}</a>
         </p>
-      </div>
+      </form>
     </div>
 
   </div>

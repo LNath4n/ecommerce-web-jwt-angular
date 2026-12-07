@@ -20,9 +20,9 @@
 /* Formulario */
 .login-form-wrap {
   display: flex;
-  align-items: center;
+  align-items: flex-start;     
   justify-content: center;
-  padding: 48px 24px;
+  padding: 120px 24px 48px;
   background: #fff;
 }
 
@@ -35,3 +35,4 @@
   color: #2f2f2f;
   font-weight: 600;
 }
+html { scrollbar-gutter: stable; }

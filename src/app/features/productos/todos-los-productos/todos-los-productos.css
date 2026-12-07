@@ -8,6 +8,19 @@
   height: 100%;
 }
 
+.user-greeting {
+  white-space: normal;
+}
+
+.user-greeting-name {
+  display: inline-block;
+  max-width: min(100%, 18rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
 .producto-entrada {
   animation: producto-aparecer 800ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
 }
@@ -57,24 +70,33 @@
   display: -webkit-box;
   min-height: 2.5em;
   overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
 .product-section .product-item .product-description {
-  display: -webkit-box;
-  height: 4.5em;
+  display: block;
+  height: auto;
+  max-height: 4.5em;
+  margin-bottom: 0.5rem;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #6a6a6a;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .product-section .product-item .product-meta {
-  display: -webkit-box;
+  display: block;
   min-height: 1.5em;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.75rem;
+  color: #9a9a9a;
 }
 
 .Repetible {

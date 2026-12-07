@@ -1,0 +1,10 @@
+<div class="language-switcher" role="group" aria-label="Language">
+  <button type="button" class="btn" [class.active]="translate.currentLang() === 'es'"
+    [attr.aria-pressed]="translate.currentLang() === 'es'" (click)="changeLanguage('es')">
+    ES
+  </button>
+  <button type="button" class="btn" [class.active]="translate.currentLang() === 'en'"
+    [attr.aria-pressed]="translate.currentLang() === 'en'" (click)="changeLanguage('en')">
+    EN
+  </button>
+</div>

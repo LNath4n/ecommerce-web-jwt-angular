@@ -2,6 +2,19 @@
   padding-top: 3rem;
 }
 
+.user-greeting {
+  white-space: normal;
+}
+
+.user-greeting-name {
+  display: inline-block;
+  max-width: min(100%, 18rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
 .selecciones-encabezado {
   display: flex;
   flex-wrap: wrap;

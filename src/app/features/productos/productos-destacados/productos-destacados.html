@@ -1,6 +1,9 @@
 <app-page-hero titulo="PRODUCTS_PAGE.SPECIAL_SELECTIONS">
   @if (isLoggedIn() && nombreUsuario()) {
-  <p>{{ 'PRODUCTS_PAGE.GREETING_USER' | translate: { name: nombreUsuario() } }}</p>
+  <p class="user-greeting"><span>{{ 'PRODUCTS_PAGE.GREETING_USER_PREFIX' | translate }}</span><span
+      class="user-greeting-name" [title]="nombreUsuario()">{{ nombreUsuario() }}</span><span>{{
+      'PRODUCTS_PAGE.GREETING_USER_SUFFIX' | translate }}</span>
+  </p>
   } @else {
   <p>{{ 'PRODUCTS_PAGE.GREETING_GUEST' | translate }}</p>
   }

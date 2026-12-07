@@ -29,6 +29,8 @@
     "GLOBAL": "Global",
     "GREETING_GUEST": "¡Bienvenido a FerreViky! Encuentra tus productos favoritos.",
     "GREETING_USER": "¡Hola, {{name}}! Encuentra tus productos favoritos.",
+    "GREETING_USER_PREFIX": "¡Hola, ",
+    "GREETING_USER_SUFFIX": "! Encuentra tus productos favoritos.",
     "LOADING_MORE": "Cargando más productos...",
     "LOAD_ERROR": "No se pudieron cargar los productos. Revisa tu conexión e inténtalo de nuevo.",
     "RETRY": "Intentar de nuevo",
@@ -130,12 +132,14 @@
   },
   "LOGIN_PAGE": {
     "EMAIL_NOT_VERIFIED": "Tu correo aún no está verificado. Revisa tu bandeja de entrada o solicita un nuevo enlace.",
-"RESEND_VERIFICATION": "Reenviar correo de verificación",
-"RESEND_SUCCESS": "Si la cuenta existe y no está verificada, te enviamos un nuevo correo.",
+    "ACCOUNT_DISABLED": "Esta cuenta fue deshabilitada. Si crees que es un error, contacta a soporte.",
+    "RESEND_VERIFICATION": "Reenviar correo de verificación",
+    "RESEND_SUCCESS": "Si la cuenta existe y no está verificada, te enviamos un nuevo correo.",
     "BACK": "Regresar",
     "EMAIL": "Correo electrónico",
     "EMAIL_PLACEHOLDER": "correo@ejemplo.com",
     "ERROR": "No se pudo iniciar sesión. Inténtalo de nuevo más tarde.",
+    "FORGOT_PASSWORD": "¿Olvidaste tu contraseña?",
     "INVALID_CREDENTIALS": "Correo electrónico o contraseña incorrectos.",
     "NO_ACCOUNT": "¿No tienes cuenta?",
     "PASSWORD": "Contraseña",
@@ -149,6 +153,9 @@
     "TITLE": "Bienvenido",
     "VIEW_PRODUCTS": "Ver productos",
     "ERRORS": {
+      "EMAIL_REQUIRED": "Ingresa tu correo electrónico",
+      "EMAIL_INVALID": "Ingresa un correo válido",
+      "PASSWORD_REQUIRED": "Ingresa tu contraseña",
       "NETWORK": "No se pudo conectar con el servidor. Revisa tu conexión.",
       "BAD_REQUEST": "Los datos enviados no son válidos.",
       "SERVER": "Ocurrió un error en el servidor. Intenta más tarde.",
@@ -157,6 +164,8 @@
     }
   },
   "REGISTER_PAGE": {
+    "SUCCESS_TITLE": "¡Cuenta creada!",
+    "SUCCESS_MESSAGE": "Te enviamos un correo para validar tu cuenta. Revisa tu bandeja de entrada (y el spam) y da clic en el enlace para poder iniciar sesión.",
     "BACK": "Regresar",
     "EMAIL": "Correo electrónico",
     "EMAIL_PLACEHOLDER": "correo@ejemplo.com",
@@ -169,8 +178,6 @@
     "PROMO": "Únete y encuentra todo para tu obra y tu hogar. Crear tu cuenta toma menos de un minuto.",
     "SUBMIT": "Registrarse",
     "SUBTITLE": "Regístrate para guardar tu carrito y tu perfil.",
-    "SUCCESS_MESSAGE": "Ya puedes iniciar sesión.",
-    "SUCCESS_TITLE": "¡Cuenta creada!",
     "TITLE": "Crea tu cuenta",
     "VIEW_PRODUCTS": "Ver productos",
     "ERRORS": {
@@ -180,6 +187,41 @@
       "PASSWORD_REQUIRED": "Ingresa una contraseña.",
       "PASSWORD_INVALID": "La contraseña no es válida."
     }
+  },
+  "FORGOT_PASSWORD": {
+    "TITLE": "Recupera tu contraseña",
+    "SUBTITLE": "Escribe el correo asociado a tu cuenta y te enviaremos un enlace para restablecerla.",
+    "EMAIL": "Correo electrónico",
+    "EMAIL_PLACEHOLDER": "correo@ejemplo.com",
+    "EMAIL_REQUIRED": "Ingresa tu correo electrónico.",
+    "EMAIL_INVALID": "Ingresa un correo electrónico válido.",
+    "EMAIL_TOO_LONG": "El correo no puede superar los 254 caracteres.",
+    "SUBMIT": "Enviar enlace",
+    "SUBMITTING": "Enviando...",
+    "SUCCESS_TITLE": "Revisa tu correo",
+    "SUCCESS_MESSAGE": "Si existe una cuenta asociada a ese correo, recibirás un enlace para restablecer tu contraseña.",
+    "GO_TO_LOGIN": "Volver a iniciar sesión",
+    "ERROR": "No se pudo solicitar el enlace. Inténtalo de nuevo más tarde."
+  },
+  "RESET_PASSWORD": {
+    "TITLE": "Crea una nueva contraseña",
+    "SUBTITLE": "Elige una contraseña de entre 8 y 72 caracteres.",
+    "PASSWORD": "Nueva contraseña",
+    "PASSWORD_PLACEHOLDER": "Escribe tu nueva contraseña",
+    "PASSWORD_REQUIRED": "Ingresa una contraseña.",
+    "PASSWORD_LENGTH": "La contraseña debe tener entre 8 y 72 caracteres.",
+    "CLOSE_SESSIONS": "Cerrar todas mis sesiones",
+    "CLOSE_SESSIONS_HELP": "Se invalidarán todas las sesiones abiertas, incluida la actual. Tendrás que iniciar sesión de nuevo.",
+    "SUBMIT": "Restablecer contraseña",
+    "SUBMITTING": "Guardando...",
+    "SUCCESS_TITLE": "Contraseña actualizada",
+    "SUCCESS_MESSAGE": "Ya puedes iniciar sesión con tu nueva contraseña.",
+    "INVALID_TOKEN": "El enlace es inválido, expiró o ya fue utilizado. Solicita uno nuevo para continuar.",
+    "NO_TOKEN_TITLE": "Enlace incompleto",
+    "NO_TOKEN_MESSAGE": "No encontramos el token de recuperación en este enlace.",
+    "REQUEST_LINK": "Solicitar otro enlace",
+    "GO_TO_LOGIN": "Volver a iniciar sesión",
+    "ERROR": "No se pudo restablecer la contraseña. Inténtalo de nuevo más tarde."
   },
   "PROFILE": {
     "ACCOUNT_DETAILS": "Datos de la cuenta",
@@ -245,6 +287,9 @@
     }
   },
   "CART": {
+    "REMOVE_CONFIRM_TITLE": "¿Quitar producto?",
+    "REMOVE_CONFIRM_TEXT": "¿Quieres quitar {{name}} del carrito?",
+    "MAX_CHANGE": "Solo puedes cambiar hasta {{max}} unidades por actualización",
     "CART_TOTAL": "Total del carrito",
     "DECREASE_QUANTITY": "Disminuir cantidad",
     "EMPTY_MESSAGE": "Agrega productos para verlos aquí.",
@@ -467,18 +512,24 @@
     "SERVER": "Ocurrió un error en el servidor. Intenta más tarde."
   },
   "VERIFY_EMAIL": {
-  "PROMO": "Estás a un paso de empezar a comprar en FerreViky.",
-  "VIEW_PRODUCTS": "Ver productos",
-  "LOADING_TITLE": "Verificando tu correo",
-  "LOADING_MESSAGE": "Un momento, por favor...",
-  "SUCCESS_TITLE": "¡Correo verificado!",
-  "SUCCESS_MESSAGE": "Tu cuenta ya está activa. Ya puedes iniciar sesión.",
-  "GO_TO_LOGIN": "Ir a iniciar sesión",
-  "ERROR_TITLE": "No pudimos verificar tu correo",
-  "INVALID_TOKEN": "El enlace es inválido, ya expiró o ya fue utilizado. Inicia sesión para recibir uno nuevo.",
-  "GENERIC_ERROR": "Ocurrió un error inesperado. Inténtalo de nuevo más tarde.",
-  "NO_TOKEN_TITLE": "Enlace incompleto",
-  "NO_TOKEN_MESSAGE": "No encontramos el código de verificación en el enlace. Revisa que lo hayas copiado completo.",
-  "BACK": "Volver al inicio"
-}
+    "PROMO": "Estás a un paso de empezar a comprar en FerreViky.",
+    "VIEW_PRODUCTS": "Ver productos",
+    "LOADING_TITLE": "Verificando tu correo",
+    "LOADING_MESSAGE": "Un momento, por favor...",
+    "SUCCESS_TITLE": "¡Correo verificado!",
+    "SUCCESS_MESSAGE": "Tu cuenta ya está activa. Ya puedes iniciar sesión.",
+    "GO_TO_LOGIN": "Ir a iniciar sesión",
+    "ERROR_TITLE": "No pudimos verificar tu correo",
+    "INVALID_TOKEN": "El enlace es inválido, ya expiró o ya fue utilizado. Inicia sesión para recibir uno nuevo.",
+    "GENERIC_ERROR": "Ocurrió un error inesperado. Inténtalo de nuevo más tarde.",
+    "NO_TOKEN_TITLE": "Enlace incompleto",
+    "NO_TOKEN_MESSAGE": "No encontramos el código de verificación en el enlace. Revisa que lo hayas copiado completo.",
+    "BACK": "Volver al inicio"
+  },
+  "ALERTS": {
+    "SUCCESS_TITLE": "¡Listo!",
+    "ERROR_TITLE": "Ups...",
+    "WARNING_TITLE": "Atención",
+    "CONFIRM": "Confirmar"
+  }
 }

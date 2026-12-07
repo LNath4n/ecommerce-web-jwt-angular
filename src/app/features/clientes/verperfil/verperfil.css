@@ -29,6 +29,15 @@
   font-size: 3rem;
 }
 
+.profile-display-name,
+.profile-display-email {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .profile-card .form-label {
   color: #2f2f2f;
   font-weight: 600;

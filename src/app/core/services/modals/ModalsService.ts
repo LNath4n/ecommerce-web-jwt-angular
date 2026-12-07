@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, Injector, signal } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 export type TipoAlerta = 'exito' | 'error' | 'advertencia';
 
@@ -17,38 +18,49 @@ export interface Confirmacion {
 
 @Injectable({ providedIn: 'root' })
 export class AlertaService {
+  private injector = inject(Injector);
+
+  private get translate(): TranslateService {
+    return this.injector.get(TranslateService);
+  }
+
   readonly alertas = signal<Alerta[]>([]);
   readonly alertasCerrando = signal<Set<number>>(new Set());
   readonly confirmacion = signal<Confirmacion | null>(null);
   private contador = 0;
   private resolverConfirmacion: ((confirmada: boolean) => void) | null = null;
   private readonly duracionSalidaMs = 300;
+  private readonly duracionPorDefectoMs = 4000;
 
-  private mostrar(tipo: TipoAlerta, titulo: string, texto: string, duracionMs = 4000) {
+  private mostrar(tipo: TipoAlerta, titulo: string, texto: string, duracionMs?: number) {
     const id = ++this.contador;
     this.alertas.update(actual => [...actual, { id, tipo, titulo, texto }]);
-    setTimeout(() => this.cerrar(id), duracionMs);
+    setTimeout(() => this.cerrar(id), duracionMs ?? this.duracionPorDefectoMs);
   }
 
-  exito(texto: string, titulo = '¡Listo!') {
-    this.mostrar('exito', titulo, texto);
+  exito(texto: string, titulo?: string, duracionMs?: number) {
+    this.mostrar('exito', titulo ?? this.translate.instant('ALERTS.SUCCESS_TITLE'), texto, duracionMs);
   }
 
-  error(texto: string, titulo = 'Ups...') {
-    this.mostrar('error', titulo, texto);
+  error(texto: string, titulo?: string, duracionMs?: number) {
+    this.mostrar('error', titulo ?? this.translate.instant('ALERTS.ERROR_TITLE'), texto, duracionMs);
   }
 
-  advertencia(texto: string, titulo = 'Atención') {
-    this.mostrar('advertencia', titulo, texto);
+  advertencia(texto: string, titulo?: string, duracionMs?: number) {
+    this.mostrar('advertencia', titulo ?? this.translate.instant('ALERTS.WARNING_TITLE'), texto, duracionMs);
   }
 
   solicitarConfirmacion(
     titulo: string,
     texto: string,
-    textoAceptar = 'Confirmar'
+    textoAceptar?: string
   ): Promise<boolean> {
     this.resolverConfirmacion?.(false);
-    this.confirmacion.set({ titulo, texto, textoAceptar });
+    this.confirmacion.set({
+      titulo,
+      texto,
+      textoAceptar: textoAceptar ?? this.translate.instant('ALERTS.CONFIRM')
+    });
 
     return new Promise(resolve => {
       this.resolverConfirmacion = resolve;
