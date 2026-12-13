@@ -25,6 +25,8 @@ import {
   templateUrl: './paypal-button.html',
 })
 export class PayPalButtonComponent implements AfterViewInit {
+  readonly orderCreated = output<string>();
+  readonly paymentApproved = output<void>();
   readonly paymentSuccess = output<CheckoutConfirmResponse>();
   readonly paymentCancelled = output<void>();
   readonly paymentError = output<unknown>();
@@ -48,9 +50,12 @@ export class PayPalButtonComponent implements AfterViewInit {
           if (!response.orderId.trim()) {
             throw new Error('PAYPAL_ORDER_ID_MISSING');
           }
+          this.orderCreated.emit(response.orderId);
           return response.orderId;
         },
         onApprove: async ({ orderID }) => {
+          this.paymentApproved.emit();
+          //console.log('El usuario aprobo la orden con ID:', orderID);
           try {
             const response = await firstValueFrom(this.checkoutService.confirmarPago(orderID));
             this.paymentSuccess.emit(response);
@@ -59,6 +64,7 @@ export class PayPalButtonComponent implements AfterViewInit {
           }
         },
         onCancel: async ({ orderID }) => {
+          //console.log('El usuario cancelo la orden con ID:', orderID);
           try {
             if (orderID) {
               await firstValueFrom(this.checkoutService.cancelarOrden(orderID));

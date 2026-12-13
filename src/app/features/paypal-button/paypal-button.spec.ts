@@ -48,12 +48,18 @@ describe('PayPalButtonComponent', () => {
 
   it('creates an order, confirms approval, and emits the result', async () => {
     const paymentSuccess = vi.fn();
+    const orderCreated = vi.fn();
+    const paymentApproved = vi.fn();
     fixture.componentInstance.paymentSuccess.subscribe(paymentSuccess);
+    fixture.componentInstance.orderCreated.subscribe(orderCreated);
+    fixture.componentInstance.paymentApproved.subscribe(paymentApproved);
 
     await expect(options.createOrder()).resolves.toBe('PAYPAL-ORDER-1');
     await options.onApprove({ orderID: 'PAYPAL-ORDER-1' });
 
     expect(checkoutServiceMock.crearOrden).toHaveBeenCalledOnce();
+    expect(orderCreated).toHaveBeenCalledWith('PAYPAL-ORDER-1');
+    expect(paymentApproved).toHaveBeenCalledOnce();
     expect(checkoutServiceMock.confirmarPago).toHaveBeenCalledWith('PAYPAL-ORDER-1');
     expect(paymentSuccess).toHaveBeenCalledWith({ orderId: 7, status: 'PAID' });
   });

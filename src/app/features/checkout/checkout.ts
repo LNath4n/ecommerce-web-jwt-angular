@@ -1,9 +1,12 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CartResponse } from '@core/models/carrito/carritoModels';
-import { CheckoutConfirmResponse } from '@core/services/checkout/checkout.service';
+import {
+  CheckoutConfirmResponse,
+  CheckoutService,
+} from '@core/services/checkout/checkout.service';
 import { CarritosService } from '@core/services/carrito/CarritosService';
 import { ErrorMensajesService, OpcionesError } from '@core/services/errores/ErrorMensajesService';
 import { reglasStock } from '@core/services/errores/reglas-error';
@@ -17,8 +20,9 @@ import { LucideInfo } from '@lucide/angular';
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })
-export class Checkout implements OnInit {
+export class Checkout implements OnInit, OnDestroy {
   private readonly carritosService = inject(CarritosService);
+  private readonly checkoutService = inject(CheckoutService);
   private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
   private readonly errores = inject(ErrorMensajesService);
@@ -28,9 +32,24 @@ export class Checkout implements OnInit {
   readonly errorCarga = signal<string | null>(null);
   readonly mensajePago = signal<string | null>(null);
   readonly pago = signal<CheckoutConfirmResponse | null>(null);
+  private pendingOrderId: string | null = null;
 
   ngOnInit() {
     this.cargarCarrito();
+  }
+
+  ngOnDestroy() {
+    if (!this.pendingOrderId) return;
+
+    const orderId = this.pendingOrderId;
+    this.pendingOrderId = null;
+    this.checkoutService.cancelarOrden(orderId).subscribe({
+      error: error => console.error('No se pudo cancelar la orden al salir del checkout.'),
+    });
+  }
+
+  ordenCreada(orderId: string) {
+    this.pendingOrderId = orderId;
   }
 
   cargarCarrito() {
@@ -54,12 +73,18 @@ export class Checkout implements OnInit {
   }
 
   pagoExitoso(response: CheckoutConfirmResponse) {
+    this.pendingOrderId = null;
     this.pago.set(response);
     this.mensajePago.set(null);
     void this.router.navigate(['/mis-compras', response.orderId]);
   }
 
+  pagoAprobado() {
+    this.pendingOrderId = null;
+  }
+
   pagoCancelado() {
+    this.pendingOrderId = null;
     this.mensajePago.set(this.translate.instant('CHECKOUT.CANCELLED'));
   }
 
