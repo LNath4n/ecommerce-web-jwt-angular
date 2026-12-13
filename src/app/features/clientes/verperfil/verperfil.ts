@@ -25,6 +25,7 @@ import {
 import {PageHero} from '../../layout/page-hero/page-hero';
 
 import { LucideUser } from '@lucide/angular';
+import { PageTitleService } from '@core/services/page-title/page-title.service';
 
 type ContextoError = 'cargar' | 'guardar' | 'foto' | 'desactivar';
 
@@ -49,6 +50,7 @@ export class Verperfil implements OnInit, OnDestroy {
   private router = inject(Router);
   private translate = inject(TranslateService);
   private errores = inject(ErrorMensajesService);
+  private pageTitle = inject(PageTitleService);
 
   perfil = signal<PublicCustomerResponse | null>(null);
   cargando = signal(true);
@@ -250,6 +252,12 @@ export class Verperfil implements OnInit, OnDestroy {
 
   private aplicarPerfil(perfil: PublicCustomerResponse) {
     this.perfil.set(perfil);
+    const nombre = perfil.name?.trim();
+    if (nombre) {
+      this.pageTitle.setText(nombre);
+    } else {
+      this.pageTitle.setTranslationKey('PAGE_TITLES.PROFILE');
+    }
     this.perfilForm.reset({
       email: perfil.email,
       nombre: perfil.name ?? '',

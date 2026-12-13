@@ -22,6 +22,7 @@ import { CarritosService } from '@core/services/carrito/CarritosService';
 import { AlertaService } from '@core/services/modals/ModalsService';
 import { ErrorMensajesService, OpcionesError } from '@core/services/errores/ErrorMensajesService';
 import { reglasStock } from '@core/services/errores/reglas-error';
+import { PageTitleService } from '@core/services/page-title/page-title.service';
 
 type ProductoEstado =
   | { status: 'loading' }
@@ -55,6 +56,7 @@ export class UnProducto {
   private alerta = inject(AlertaService);
   private translate = inject(TranslateService);
   private errores = inject(ErrorMensajesService);
+  private pageTitle = inject(PageTitleService);
   private resenasProductId: number | null = null;
   private readonly pageSize = 10;
   readonly sesionActiva = this.authService.isLoggedIn;
@@ -101,6 +103,7 @@ export class UnProducto {
 
       return this.productosService.getBySlug(slug).pipe(
         map(producto => {
+          this.pageTitle.setText(producto.name);
           this.cargarResenas(producto.id);
           return { status: 'loaded', producto } as const;
         }),

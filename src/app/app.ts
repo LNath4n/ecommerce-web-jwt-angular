@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { RouterLink } from '@angular/router';
 import { AppNavComponent } from './features/layout/app-nav/app-nav.component';
 import { AlertaModal } from './features/layout/Modal/alerta-modal';
+import { PageTitleService } from './core/services/page-title/page-title.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet,RouterLink,AppNavComponent,AlertaModal],
@@ -10,6 +11,7 @@ import { AlertaModal } from './features/layout/Modal/alerta-modal';
   styleUrl: './app.css'
 })
 export class App {
-  //Es super importante en los imports poner RouterLink si vamos a viajar entre componentes
-  protected readonly title = signal('Angular 6.0.3');
+  constructor() {
+    inject(PageTitleService);
+  }
 }

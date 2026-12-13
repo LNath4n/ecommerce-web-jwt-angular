@@ -21,6 +21,22 @@
     "REGISTER": "Registrarse",
     "SETTINGS": "Ajustes"
   },
+  "PAGE_TITLES": {
+    "ADMIN_CODES": "Administrar códigos",
+    "ADMIN_PRODUCTS": "Administrar productos",
+    "CART": "Mi carrito",
+    "CHECKOUT": "Finalizar compra",
+    "FEATURED": "Productos destacados",
+    "FORGOT_PASSWORD": "Recuperar contraseña",
+    "LOGIN": "Iniciar sesión",
+    "ORDERS": "Mis compras",
+    "PRODUCT_DETAIL": "Detalles del producto",
+    "PRODUCTS": "Productos",
+    "PROFILE": "Mi perfil",
+    "REGISTER": "Registrarse",
+    "RESET_PASSWORD": "Restablecer contraseña",
+    "VERIFY_EMAIL": "Verificar correo"
+  },
   "PRODUCTS_PAGE": {
     "CLEAR_SEARCH": "Limpiar búsqueda",
     "ALL_PRODUCTS": "Todos los productos",
