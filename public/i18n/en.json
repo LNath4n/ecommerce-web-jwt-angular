@@ -21,6 +21,22 @@
     "REGISTER": "Sign up",
     "SETTINGS": "Settings"
   },
+  "PAGE_TITLES": {
+    "ADMIN_CODES": "Manage codes",
+    "ADMIN_PRODUCTS": "Manage products",
+    "CART": "My cart",
+    "CHECKOUT": "Checkout",
+    "FEATURED": "Featured products",
+    "FORGOT_PASSWORD": "Forgot password",
+    "LOGIN": "Log in",
+    "ORDERS": "My orders",
+    "PRODUCT_DETAIL": "Product details",
+    "PRODUCTS": "Products",
+    "PROFILE": "My profile",
+    "REGISTER": "Sign up",
+    "RESET_PASSWORD": "Reset password",
+    "VERIFY_EMAIL": "Verify email"
+  },
   "PRODUCTS_PAGE": {
     "CLEAR_SEARCH": "Clear search",
     "ALL_PRODUCTS": "All products",
