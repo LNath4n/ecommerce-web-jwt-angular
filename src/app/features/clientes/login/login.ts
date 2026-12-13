@@ -6,7 +6,7 @@ import { ClientesService } from '@core/services/cliente/ClientesService';
 import { AuthService } from '@core/services/auth/auth';
 import { AlertaService } from '@core/services/modals/ModalsService';
 import { ErrorMensajesService, OpcionesError } from '@core/services/errores/ErrorMensajesService';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 type CampoLogin = 'email' | 'password';
 type CodigoErrorLogin = 'EMAIL_NOT_VERIFIED' | 'ACCOUNT_DISABLED';
@@ -32,6 +32,7 @@ export class Login {
   private clientesService = inject(ClientesService);
   private authService = inject(AuthService);
   private alerta = inject(AlertaService);
+  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private translate = inject(TranslateService);
   private errores = inject(ErrorMensajesService);
@@ -88,7 +89,7 @@ export class Login {
             this.translate.instant('LOGIN_PAGE.SUCCESS_MESSAGE'),
             this.translate.instant('LOGIN_PAGE.SUCCESS_TITLE')
           );
-          this.irProductos();
+          this.navegarDespuesDelLogin();
         },
         error: error => {
           this.cargando.set(false);
@@ -125,6 +126,23 @@ export class Login {
     ].find(esCodigoErrorLogin);
 
     return codigo ?? null;
+  }
+
+  private navegarDespuesDelLogin() {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
+      const target = this.router.parseUrl(returnUrl);
+      const targetPath = target.root.children['primary']?.segments
+        .map(segment => segment.path)
+        .join('/');
+
+      if (targetPath !== 'login' && targetPath !== 'register') {
+        void this.router.navigateByUrl(target);
+        return;
+      }
+    }
+
+    this.irProductos();
   }
 
   reenviarVerificacion() {

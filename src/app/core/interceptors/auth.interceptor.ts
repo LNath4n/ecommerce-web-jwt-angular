@@ -31,7 +31,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           'Tu sesión expiró, inicia sesión de nuevo por favor.',
           'Sesión expirada'
         );
-        router.navigate(['/login']);
+        const returnUrl = router.url.startsWith('/') && !router.url.startsWith('/login')
+          ? router.url
+          : null;
+        void router.navigate(['/login'], {
+          queryParams: returnUrl ? { returnUrl } : undefined,
+        });
       }
       return throwError(() => err);
     })

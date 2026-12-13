@@ -62,7 +62,7 @@
           @if (mensajePago(); as mensaje) {
           <p class="checkout-message checkout-error" role="alert">{{ mensaje }}</p>
           }
-          <app-paypal-button (paymentSuccess)="pagoExitoso($event)" (paymentCancelled)="pagoCancelado()"
+          <app-paypal-button (orderCreated)="ordenCreada($event)" (paymentApproved)="pagoAprobado()" (paymentSuccess)="pagoExitoso($event)" (paymentCancelled)="pagoCancelado()"
             (paymentError)="pagoConError($event)" />
           }
 
