@@ -10,6 +10,61 @@
     } @else if (estado.status === 'loaded') {
     @let producto = estado.producto;
 
+    <ng-template #productInformation>
+      <dl class="detalle-datos">
+        <div>
+          <dt>SKU</dt>
+          <dd>{{ producto.sku }}</dd>
+        </div>
+        @if (producto.type) {
+        <div>
+          <dt>{{ 'PRODUCT_DETAIL.TYPE' | translate }}</dt>
+          <dd>{{ producto.type }}</dd>
+        </div>
+        }
+        @if (producto.region) {
+        <div>
+          <dt>{{ 'PRODUCT_DETAIL.REGION' | translate }}</dt>
+          <dd>{{ producto.region }}</dd>
+        </div>
+        }
+        @if (producto.faceValue !== null) {
+        <div>
+          <dt>{{ 'PRODUCT_DETAIL.FACE_VALUE' | translate }}</dt>
+          <dd>{{ producto.faceValue }} {{ producto.currency }}</dd>
+        </div>
+        }
+        <div>
+          <dt>{{ 'PRODUCT_DETAIL.AVAILABILITY' | translate }}</dt>
+          <dd>
+            @if (producto.stock > 0) {
+            {{ 'PRODUCT_DETAIL.AVAILABLE' | translate: { count: producto.stock } }}
+            } @else {
+            {{ 'PRODUCT_DETAIL.OUT_OF_STOCK' | translate }}
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>{{ 'PRODUCT_DETAIL.RATING' | translate }}</dt>
+          <dd>{{ resumenResenas()?.average ?? producto.averageRating }} ★</dd>
+        </div>
+        <div>
+          <dt>{{ 'PRODUCT_DETAIL.REVIEWS' | translate }}</dt>
+          <dd>{{ resumenResenas()?.count ?? producto.totalReviews }}</dd>
+        </div>
+      </dl>
+
+      @if (producto.description) {
+      <p class="mb-4" [title]="producto.description">{{ producto.description }}</p>
+      }
+      @if (producto.redemptionInstructions) {
+      <section class="mb-4">
+        <h3 class="h6">{{ 'PRODUCT_DETAIL.REDEMPTION_INSTRUCTIONS' | translate }}</h3>
+        <p [title]="producto.redemptionInstructions">{{ producto.redemptionInstructions }}</p>
+      </section>
+      }
+    </ng-template>
+
     <!-- Título arriba de la foto (solo celular/tablet) -->
     <div class="d-lg-none">
       <span class="detalle-marca" [title]="producto.platform || producto.type">
@@ -38,6 +93,8 @@
             <strong>{{ producto.views }}</strong>
           </div>
         </div>
+        <button class="btn btn-primary product-mobile-add d-lg-none" [disabled]="producto.stock <= 0"
+          (click)="agregarAlCarrito(producto.id)">{{ 'PRODUCT_DETAIL.ADD_TO_CART' | translate }}</button>
       </div>
 
       <!-- Información -->
@@ -51,67 +108,18 @@
           </h2>
           <strong class="product-price detalle-precio">${{ producto.salePrice }}</strong>
           <small class="d-block mb-4">{{ 'PRODUCT_DETAIL.SALE_PRICE' | translate }}</small>
+          <ng-container [ngTemplateOutlet]="productInformation"></ng-container>
+          <button class="btn btn-primary me-3" [disabled]="producto.stock <= 0"
+            (click)="agregarAlCarrito(producto.id)">{{ 'PRODUCT_DETAIL.ADD_TO_CART' | translate }}</button>
         </div>
 
-        <dl class="detalle-datos">
-          <div>
-            <dt>SKU</dt>
-            <dd>{{ producto.sku }}</dd>
+        <details class="product-info-disclosure d-lg-none">
+          <summary>{{ 'PRODUCT_DETAIL.PRODUCT_INFO' | translate }}</summary>
+          <div class="product-info-disclosure-content">
+            <ng-container [ngTemplateOutlet]="productInformation"></ng-container>
           </div>
-          @if (producto.type) {
-          <div>
-            <dt>{{ 'PRODUCT_DETAIL.TYPE' | translate }}</dt>
-            <dd>{{ producto.type }}</dd>
-          </div>
-          }
-          @if (producto.region) {
-          <div>
-            <dt>{{ 'PRODUCT_DETAIL.REGION' | translate }}</dt>
-            <dd>{{ producto.region }}</dd>
-          </div>
-          }
-          @if (producto.faceValue !== null) {
-          <div>
-            <dt>{{ 'PRODUCT_DETAIL.FACE_VALUE' | translate }}</dt>
-            <dd>{{ producto.faceValue }} {{ producto.currency }}</dd>
-          </div>
-          }
-          <div>
-            <dt>{{ 'PRODUCT_DETAIL.AVAILABILITY' | translate }}</dt>
-            <dd>
-              @if (producto.stock > 0) {
-              {{ 'PRODUCT_DETAIL.AVAILABLE' | translate: { count: producto.stock } }}
-              } @else {
-              {{ 'PRODUCT_DETAIL.OUT_OF_STOCK' | translate }}
-              }
-            </dd>
-          </div>
-          <div>
-            <dt>{{ 'PRODUCT_DETAIL.RATING' | translate }}</dt>
-            <dd>{{ resumenResenas()?.average ?? producto.averageRating }} ★</dd>
-          </div>
-          <div>
-            <dt>{{ 'PRODUCT_DETAIL.REVIEWS' | translate }}</dt>
-            <dd>{{ resumenResenas()?.count ?? producto.totalReviews }}</dd>
-          </div>
-        </dl>
+        </details>
 
-        @if (producto.description) {
-        <p class="mb-4" [title]="producto.description">{{ producto.description }}</p>
-        }
-        @if (producto.redemptionInstructions) {
-        <section class="mb-4">
-          <h3 class="h6">{{ 'PRODUCT_DETAIL.REDEMPTION_INSTRUCTIONS' | translate }}</h3>
-          <p [title]="producto.redemptionInstructions">{{ producto.redemptionInstructions }}</p>
-        </section>
-        }
-
-        <button class="btn btn-primary me-3" [disabled]="producto.stock <= 0"
-          (click)="agregarAlCarrito(producto.id)">{{ 'PRODUCT_DETAIL.ADD_TO_CART' | translate }}</button>
-
-        <a class="more detalle-regresar" style="cursor: pointer" (click)="regresar()">
-          <svg lucideArrowLeft [size]="16"></svg> {{ 'PRODUCT_DETAIL.BACK' | translate }}
-        </a>
       </div>
 
     </div>

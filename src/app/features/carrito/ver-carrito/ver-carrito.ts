@@ -116,11 +116,7 @@ export class VerCarrito implements OnDestroy {
     const nueva = Number(texto);
 
     if (nueva === 0) {
-      const confirmada = await this.alerta.solicitarConfirmacion(
-        this.translate.instant('CART.REMOVE_CONFIRM_TITLE'),
-        this.translate.instant('CART.REMOVE_CONFIRM_TEXT', { name: item.name }),
-        this.translate.instant('CART.REMOVE')
-      );
+      const confirmada = await this.solicitarConfirmacionEliminar(item);
 
       if (confirmada) {
         this.eliminar(item.productId);
@@ -153,6 +149,20 @@ export class VerCarrito implements OnDestroy {
         }
       }
     });
+  }
+
+  async confirmarEliminar(item: ItemCarrito) {
+    if (await this.solicitarConfirmacionEliminar(item)) {
+      this.eliminar(item.productId);
+    }
+  }
+
+  private solicitarConfirmacionEliminar(item: ItemCarrito): Promise<boolean> {
+    return this.alerta.solicitarConfirmacion(
+      this.translate.instant('CART.REMOVE_CONFIRM_TITLE'),
+      this.translate.instant('CART.REMOVE_CONFIRM_TEXT', { name: item.name }),
+      this.translate.instant('CART.REMOVE')
+    );
   }
 
   eliminar(productId: number) {

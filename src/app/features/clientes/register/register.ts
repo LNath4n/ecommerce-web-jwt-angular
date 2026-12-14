@@ -47,6 +47,11 @@ export class Register {
 
   errores = signal<ErroresForm>({});
   cargando = signal(false);
+  mostrarContrasena = signal(false);
+
+  alternarVisibilidadContrasena() {
+    this.mostrarContrasena.update(visible => !visible);
+  }
 
   limpiarError(campo: CampoRegistro) {
     this.errores.update(e => ({ ...e, [campo]: undefined }));
@@ -68,8 +73,9 @@ export class Register {
           this.cargando.set(false);
           this.alerta.exito(
             this.translate.instant('REGISTER_PAGE.SUCCESS_MESSAGE'),
-            this.translate.instant('REGISTER_PAGE.SUCCESS_TITLE'),8000
+            this.translate.instant('REGISTER_PAGE.SUCCESS_TITLE'), 8000
           );
+          this.router.navigate(['/login']);
         },
         error: (error: HttpErrorResponse) => {
           this.cargando.set(false);

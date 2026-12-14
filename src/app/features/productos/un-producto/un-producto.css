@@ -1,3 +1,7 @@
+.product-section {
+  padding-top: 4rem;
+}
+
 .detalle-imagen {
   position: relative;
   display: flex;
@@ -73,10 +77,83 @@
   color: #6a6a6a;
 }
 
-.detalle-regresar {
-  display: inline-flex;
+.product-mobile-add {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.product-info-disclosure {
+  margin-bottom: 1rem;
+  border: 1px solid #dce5e4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.product-info-disclosure summary {
+  display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  color: #263f36;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.product-info-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-info-disclosure summary::after {
+  content: "+";
+  font-size: 1.25rem;
+}
+
+.product-info-disclosure[open] summary::after {
+  content: "−";
+}
+
+.product-info-disclosure-content {
+  padding: 0 1rem 1rem;
+}
+
+.product-info-disclosure[open] .product-info-disclosure-content {
+  animation: disclosure-in 250ms ease-out;
+}
+
+@keyframes disclosure-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-info-disclosure[open] .product-info-disclosure-content {
+    animation: none;
+  }
+}
+
+.product-info-disclosure {
+  interpolate-size: allow-keywords;
+}
+
+.product-info-disclosure::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 300ms ease,
+    content-visibility 300ms allow-discrete;
+}
+
+.product-info-disclosure[open]::details-content {
+  block-size: auto;
 }
 
 .btn-primary {
@@ -312,7 +389,7 @@
 }
 
 .section-title,
-.detalle-datos + p,
+.detalle-datos+p,
 .product-section section p {
   overflow-wrap: anywhere;
   word-break: break-word;

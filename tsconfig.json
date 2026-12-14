@@ -17,7 +17,8 @@
     "module": "preserve",
     "paths": {
       "@environments/*": ["src/environments/*"],
-        "@core/*": ["src/app/core/*"]
+        "@core/*": ["src/app/core/*"],
+        "@shared/*": ["src/app/shared/*"]
     }
   },
   "angularCompilerOptions": {

@@ -45,6 +45,7 @@ export class Login {
   correoNoVerificado = signal(false);
   reenviando = signal(false);
   cargando = signal(false);
+  mostrarContrasena = signal(false);
 
   private readonly opcionesError: OpcionesError = {
     porDefecto: 'LOGIN_PAGE.ERROR',
@@ -66,6 +67,10 @@ export class Login {
     if (errs?.['required']) return `LOGIN_PAGE.ERRORS.${campo.toUpperCase()}_REQUIRED`;
     if (errs?.['pattern']) return 'LOGIN_PAGE.ERRORS.EMAIL_INVALID';
     return '';
+  }
+
+  alternarVisibilidadContrasena() {
+    this.mostrarContrasena.update(visible => !visible);
   }
 
   login() {

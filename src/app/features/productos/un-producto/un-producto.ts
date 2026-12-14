@@ -1,13 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LucidePackage, LucideArrowLeft } from '@lucide/angular';
+import { LucidePackage } from '@lucide/angular';
 import { PublicProductResponse } from '@core/models/producto/productoModels';
 import {PageHero} from '../../layout/page-hero/page-hero';
+import { BackToTop } from '@shared/back-to-top/back-to-top';
 
 import {
   ReviewEligibility,
@@ -35,18 +36,17 @@ type ProductoEstado =
   imports: [
     AsyncPipe,
     DatePipe,
+    NgTemplateOutlet,
     RouterLink,
     LucidePackage,
-    LucideArrowLeft,
     ReactiveFormsModule,
     TranslatePipe,
-    PageHero,
-  ],
+    PageHero],
   templateUrl: './un-producto.html',
   styleUrl: './un-producto.css',
 })
 export class UnProducto {
-
+ 
   private productosService = inject(ProductosService);
   private resenasService = inject(ResenasService);
   private route = inject(ActivatedRoute);

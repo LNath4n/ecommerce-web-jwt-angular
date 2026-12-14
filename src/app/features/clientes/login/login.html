@@ -31,12 +31,24 @@
 
         <div class="mb-4">
           <label class="form-label" for="password">{{ 'LOGIN_PAGE.PASSWORD' | translate }}</label>
-          <input id="password" type="password" class="form-control" formControlName="password"
-            [class.is-invalid]="invalido('password')"
-            [placeholder]="'LOGIN_PAGE.PASSWORD_PLACEHOLDER' | translate"
-            autocomplete="current-password" />
+          <div class="password-input-wrap">
+            <input id="password" [type]="mostrarContrasena() ? 'text' : 'password'" class="form-control"
+              formControlName="password" [class.is-invalid]="invalido('password')"
+              [placeholder]="'LOGIN_PAGE.PASSWORD_PLACEHOLDER' | translate" autocomplete="current-password" />
+            <button class="password-toggle" type="button" (click)="alternarVisibilidadContrasena()"
+              [attr.aria-label]="(mostrarContrasena() ? 'LOGIN_PAGE.HIDE_PASSWORD' : 'LOGIN_PAGE.SHOW_PASSWORD') | translate"
+              [attr.aria-pressed]="mostrarContrasena()">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+                @if (mostrarContrasena()) {
+                <path d="M4 4l16 16" />
+                }
+              </svg>
+            </button>
+          </div>
           @if (invalido('password')) {
-          <div class="invalid-feedback">{{ mensajeError('password') | translate }}</div>
+          <div class="invalid-feedback d-block">{{ mensajeError('password') | translate }}</div>
           }
           <p class="text-end mt-2 mb-0">
             <a class="more" style="cursor: pointer" (click)="irRecuperarContrasena()">
