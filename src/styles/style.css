@@ -1064,3 +1064,25 @@ textarea {
     padding: 3rem 0;
   }
 }
+
+.hero.page-hero {
+  min-height: 0;              
+  align-items: flex-start;    
+  padding: 0.75rem 0 1.75rem;
+}
+
+.hero.page-hero h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+
+.hero.page-hero .intro-excerpt p {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 992px) {
+  .hero.page-hero {
+    min-height: 18rem;        
+    align-items: center;
+    padding: 3rem 0;
+  }
+}

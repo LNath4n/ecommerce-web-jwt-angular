@@ -1,3 +1,8 @@
+.sidenav-container {
+  height: 100vh;
+  height: 100dvh;
+}
+
 .custom-navbar-cta {
   flex-direction: row;
   align-items: center;
@@ -275,13 +280,14 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1030;
+  z-index: 2; /* debajo del backdrop (3) y del drawer (4) */
   display: flex;
   justify-content: space-around;
   padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-  background: #2f4a40; /* igual que el verde de tu navbar */
+  background: #2f4a40;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 
 .bottom-nav a {
   display: flex;
@@ -321,6 +327,7 @@
   .settings-menu.open,
   .custom-navbar .custom-navbar-cta .settings-menu-trigger svg,
   .language-settings .lang-toggle button,
+  .bottom-nav,
   .bottom-nav a,
   .bottom-nav a svg {
     transition: none;
@@ -339,3 +346,26 @@
   align-items: center;
   justify-content: center;
 }
+.bottom-nav {
+  view-transition-name: bottom-nav;
+}
+
+.custom-navbar {
+  view-transition-name: top-nav;
+}
+
+/* la barra no debe hacer fade, solo quedarse quieta */
+::view-transition-old(bottom-nav),
+::view-transition-new(bottom-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(bottom-nav) {
+  display: none;
+}
+
+.bottom-nav {
+  z-index: 2;
+}
+

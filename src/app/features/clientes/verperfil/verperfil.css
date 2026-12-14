@@ -78,6 +78,7 @@
 
 @media (max-width: 767.98px) {
   .profile-row {
+    display: flex;
     flex-direction: column;
     gap: 1.5rem;
     margin: 0;
@@ -87,21 +88,24 @@
     display: contents;
   }
 
-  .profile-row > * {
+  .profile-row > *,
+  .profile-column > * {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .profile-row > * {
     padding: 0;
   }
 
-  .profile-summary {
-    order: 0;
+  .profile-card {
+    padding: 1.25rem;
   }
 
-  .profile-details-column {
-    order: 1;
-  }
-
-  .danger-zone {
-    order: 2;
-    margin-top: 0 !important;
-  }
+  .profile-summary { order: 0; }
+  .profile-details-column { order: 1; }
+  .danger-zone { order: 2; }
 }

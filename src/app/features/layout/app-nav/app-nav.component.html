@@ -15,11 +15,11 @@
 
       @if (isLoggedIn()) {
       @if (isAdmin()) {
-      <a mat-list-item routerLink="/admin/productos" (click)="drawer.close()">{{ 'NAV.ADMIN_PRODUCTS' | translate }}</a>
-      <a mat-list-item routerLink="/admin/codigos" (click)="drawer.close()">{{ 'NAV.ADMIN_CODES' | translate }}</a>
+      <a mat-list-item routerLink="/admin/products" (click)="drawer.close()">{{ 'NAV.ADMIN_PRODUCTS' | translate }}</a>
+      <a mat-list-item routerLink="/admin/codes" (click)="drawer.close()">{{ 'NAV.ADMIN_CODES' | translate }}</a>
       }
       } @else {
-      <a mat-list-item routerLink="/registro" (click)="drawer.close()">{{ 'NAV.REGISTER' | translate }}</a>
+      <a mat-list-item routerLink="/register" (click)="drawer.close()">{{ 'NAV.REGISTER' | translate }}</a>
       }
 
       <div class="drawer-bottom">
@@ -60,10 +60,10 @@
         <div class="collapse navbar-collapse" id="navbarsFerreViky">
           <ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
             <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-              <a class="nav-link" routerLink="/productos">{{ 'NAV.PRODUCTS' | translate }}</a>
+              <a class="nav-link" routerLink="/products">{{ 'NAV.PRODUCTS' | translate }}</a>
             </li>
             <li class="nav-item" routerLinkActive="active">
-              <a class="nav-link" routerLink="/productos/destacados">{{ 'NAV.FEATURED' | translate }}</a>
+              <a class="nav-link" routerLink="/products/featured">{{ 'NAV.FEATURED' | translate }}</a>
             </li>
 
             @if (!isLoggedIn()) {
@@ -71,7 +71,7 @@
               <a class="nav-link" routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
             </li>
             <li class="nav-item" routerLinkActive="active">
-              <a class="nav-link" routerLink="/registro">{{ 'NAV.REGISTER' | translate }}</a>
+              <a class="nav-link" routerLink="/register">{{ 'NAV.REGISTER' | translate }}</a>
             </li>
             }
           </ul>
@@ -101,26 +101,26 @@
                 <svg lucideLayoutDashboard color="#fff" [size]="22"></svg>
               </button>
               <div class="admin-menu" [attr.aria-label]="'NAV.ADMIN_OPTIONS' | translate">
-                <a routerLink="/admin/productos" routerLinkActive="active">{{ 'NAV.ADMIN_PRODUCTS' | translate }}</a>
-                <a routerLink="/admin/codigos" routerLinkActive="active">{{ 'NAV.ADMIN_CODES' | translate }}</a>
+                <a routerLink="/admin/products" routerLinkActive="active">{{ 'NAV.ADMIN_PRODUCTS' | translate }}</a>
+                <a routerLink="/admin/codes" routerLinkActive="active">{{ 'NAV.ADMIN_CODES' | translate }}</a>
               </div>
             </li>
             }
             @if (isLoggedIn()) {
             <li>
-              <a class="nav-link" routerLink="/perfil" routerLinkActive="active"
+              <a class="nav-link" routerLink="/profile" routerLinkActive="active"
                 [attr.title]="'NAV.PROFILE' | translate" [attr.aria-label]="'NAV.PROFILE' | translate">
                 <svg lucideUser color="#fff" [size]="22"></svg>
               </a>
             </li>
             <li>
-              <a class="nav-link" routerLink="/carrito" routerLinkActive="active"
+              <a class="nav-link" routerLink="/cart" routerLinkActive="active"
                 [attr.title]="'NAV.CART' | translate" [attr.aria-label]="'NAV.CART' | translate">
                 <svg lucideShoppingCart color="#fff" [size]="22"></svg>
               </a>
             </li>
             <li>
-              <a class="nav-link" routerLink="/mis-compras" routerLinkActive="active"
+              <a class="nav-link" routerLink="/my-orders" routerLinkActive="active"
                 [attr.title]="'NAV.ORDERS' | translate" [attr.aria-label]="'NAV.ORDERS' | translate">
                 <svg lucidePackage color="#fff" [size]="22"></svg>
               </a>
@@ -143,37 +143,38 @@
       <router-outlet />
     </div>
 
-    <!-- Barra inferior (solo mobile): lo principal -->
-    <nav class="bottom-nav d-md-none" [attr.aria-label]="'NAV.MENU' | translate">
-      <a routerLink="/productos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <svg lucideStore [size]="22"></svg>
-        <span>{{ 'NAV.PRODUCTS' | translate }}</span>
-      </a>
-      <a routerLink="/productos/destacados" routerLinkActive="active">
-        <svg lucideStar [size]="22"></svg>
-        <span>{{ 'NAV.FEATURED' | translate }}</span>
-      </a>
+  <!-- Barra inferior (solo mobile): lo principal -->
+<nav class="bottom-nav d-md-none" [attr.aria-label]="'NAV.MENU' | translate">
+  <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <span class="icon-wrap"><svg lucideStore [size]="22"></svg></span>
+    <span>{{ 'NAV.PRODUCTS' | translate }}</span>
+  </a>
+  <a routerLink="/products/featured" routerLinkActive="active">
+    <span class="icon-wrap"><svg lucideStar [size]="22"></svg></span>
+    <span>{{ 'NAV.FEATURED' | translate }}</span>
+  </a>
 
-      @if (isLoggedIn()) {
-      <a routerLink="/carrito" routerLinkActive="active">
-        <svg lucideShoppingCart [size]="22"></svg>
-        <span>{{ 'NAV.CART' | translate }}</span>
-      </a>
-      <a routerLink="/mis-compras" routerLinkActive="active">
-        <svg lucidePackage [size]="22"></svg>
-        <span>{{ 'NAV.ORDERS' | translate }}</span>
-      </a>
-      <a routerLink="/perfil" routerLinkActive="active">
-        <svg lucideUser [size]="22"></svg>
-        <span>{{ 'NAV.PROFILE' | translate }}</span>
-      </a>
-      } @else {
-      <a routerLink="/login" routerLinkActive="active">
-        <svg lucideUser [size]="22"></svg>
-        <span>{{ 'NAV.LOGIN' | translate }}</span>
-      </a>
-      }
-    </nav>
+  @if (isLoggedIn()) {
+  <a routerLink="/cart" routerLinkActive="active">
+    <span class="icon-wrap"><svg lucideShoppingCart [size]="22"></svg></span>
+    <span>{{ 'NAV.CART' | translate }}</span>
+  </a>
+  <a routerLink="/my-orders" routerLinkActive="active">
+    <span class="icon-wrap"><svg lucidePackage [size]="22"></svg></span>
+    <span>{{ 'NAV.ORDERS' | translate }}</span>
+  </a>
+  <a routerLink="/profile" routerLinkActive="active">
+    <span class="icon-wrap"><svg lucideUser [size]="22"></svg></span>
+    <span>{{ 'NAV.PROFILE' | translate }}</span>
+  </a>
+  } @else {
+  <a routerLink="/login" routerLinkActive="active">
+    <span class="icon-wrap"><svg lucideUser [size]="22"></svg></span>
+    <span>{{ 'NAV.LOGIN' | translate }}</span>
+  </a>
+  }
+</nav>
 
   </mat-sidenav-content>
 </mat-sidenav-container>
+
