@@ -41,6 +41,7 @@ type ProductoEstado =
     LucidePackage,
     ReactiveFormsModule,
     TranslatePipe,
+    BackToTop,
     PageHero],
   templateUrl: './un-producto.html',
   styleUrl: './un-producto.css',

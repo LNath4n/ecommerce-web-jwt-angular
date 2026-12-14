@@ -351,10 +351,12 @@
 }
 
 .custom-navbar {
+  position: relative;
+  z-index: 5;
   view-transition-name: top-nav;
 }
 
-/* la barra no debe hacer fade, solo quedarse quieta */
+
 ::view-transition-old(bottom-nav),
 ::view-transition-new(bottom-nav) {
   animation: none;

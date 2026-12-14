@@ -1,4 +1,4 @@
-<button class="back-to-top" type="button"
+<button class="back-to-top" type="button" [class.visible]="visible()" [disabled]="!visible()" (click)="scrollToTop()"
   [attr.aria-label]="'NAV.BACK_TO_TOP' | translate" [title]="'NAV.BACK_TO_TOP' | translate">
   <svg lucideArrowUp [size]="22" aria-hidden="true"></svg>
 </button>
