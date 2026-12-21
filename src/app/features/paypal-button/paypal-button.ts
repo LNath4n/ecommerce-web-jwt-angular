@@ -11,6 +11,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { environment } from '@environments/environment';
 import {
+  CheckoutResponse,
   CheckoutConfirmResponse,
   CheckoutService,
 } from '@core/services/checkout/checkout.service';
@@ -25,7 +26,7 @@ import {
   templateUrl: './paypal-button.html',
 })
 export class PayPalButtonComponent implements AfterViewInit {
-  readonly orderCreated = output<string>();
+  readonly orderCreated = output<CheckoutResponse>();
   readonly paymentApproved = output<void>();
   readonly paymentSuccess = output<CheckoutConfirmResponse>();
   readonly paymentCancelled = output<void>();
@@ -50,7 +51,7 @@ export class PayPalButtonComponent implements AfterViewInit {
           if (!response.orderId.trim()) {
             throw new Error('PAYPAL_ORDER_ID_MISSING');
           }
-          this.orderCreated.emit(response.orderId);
+          this.orderCreated.emit(response);
           return response.orderId;
         },
         onApprove: async ({ orderID }) => {

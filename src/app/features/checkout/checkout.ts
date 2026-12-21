@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CartResponse } from '@core/models/carrito/carritoModels';
 import {
+  CheckoutResponse,
   CheckoutConfirmResponse,
   CheckoutService,
 } from '@core/services/checkout/checkout.service';
@@ -13,6 +14,7 @@ import { reglasStock } from '@core/services/errores/reglas-error';
 import { PayPalButtonComponent } from '../paypal-button/paypal-button';
 import {PageHero} from '../layout/page-hero/page-hero';
 import { LucideInfo } from '@lucide/angular';
+import { AlertaService } from '@core/services/modals/ModalsService';
 
 @Component({
   selector: 'app-checkout',
@@ -26,30 +28,36 @@ export class Checkout implements OnInit, OnDestroy {
   private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
   private readonly errores = inject(ErrorMensajesService);
+  private readonly alertas = inject(AlertaService);
  private readonly lucideInfo = LucideInfo;
   readonly carrito = signal<CartResponse | null>(null);
   readonly cargando = signal(true);
   readonly errorCarga = signal<string | null>(null);
   readonly mensajePago = signal<string | null>(null);
   readonly pago = signal<CheckoutConfirmResponse | null>(null);
-  private pendingOrderId: string | null = null;
+  private pendingOrder: CheckoutResponse | null = null;
+  private expiryTimeouts: ReturnType<typeof setTimeout>[] = [];
+  private countdownInterval: ReturnType<typeof setInterval> | null = null;
+  private countdownAlertId: number | null = null;
 
   ngOnInit() {
     this.cargarCarrito();
   }
 
   ngOnDestroy() {
-    if (!this.pendingOrderId) return;
+    this.limpiarAvisosExpiracion();
+    if (!this.pendingOrder) return;
 
-    const orderId = this.pendingOrderId;
-    this.pendingOrderId = null;
+    const orderId = this.pendingOrder.orderId;
+    this.pendingOrder = null;
     this.checkoutService.cancelarOrden(orderId).subscribe({
       error: error => console.error('No se pudo cancelar la orden al salir del checkout.'),
     });
   }
 
-  ordenCreada(orderId: string) {
-    this.pendingOrderId = orderId;
+  ordenCreada(order: CheckoutResponse) {
+    this.pendingOrder = order;
+    this.programarAvisosExpiracion(order.expiresAt);
   }
 
   cargarCarrito() {
@@ -73,23 +81,87 @@ export class Checkout implements OnInit, OnDestroy {
   }
 
   pagoExitoso(response: CheckoutConfirmResponse) {
-    this.pendingOrderId = null;
+    this.limpiarAvisosExpiracion();
+    this.pendingOrder = null;
     this.pago.set(response);
     this.mensajePago.set(null);
     void this.router.navigate(['/mis-compras', response.orderId]);
   }
 
   pagoAprobado() {
-    this.pendingOrderId = null;
+    // PayPal todavía está confirmando el pago; la reserva sigue vigente mientras tanto.
   }
 
   pagoCancelado() {
-    this.pendingOrderId = null;
+    this.limpiarAvisosExpiracion();
+    this.pendingOrder = null;
     this.mensajePago.set(this.translate.instant('CHECKOUT.CANCELLED'));
   }
 
   pagoConError(error: unknown) {
     this.mensajePago.set(this.errores.resolver(error, this.opcionesError('CHECKOUT.PAYMENT_ERROR')));
+  }
+
+  private programarAvisosExpiracion(expiresAt: string) {
+    this.limpiarAvisosExpiracion();
+    const expiry = new Date(expiresAt).getTime();
+    if (!Number.isFinite(expiry)) return;
+    const segundosRestantes = Math.ceil((expiry - Date.now()) / 1000);
+    if (segundosRestantes > 60) {
+      const minutosRestantes = Math.ceil(segundosRestantes / 60);
+      this.alertas.advertencia(
+        this.translate.instant('CHECKOUT.EXPIRY_WARNING', { minutes: minutosRestantes }),
+        undefined,
+        10_000,
+      );
+    }
+
+    for (const minutos of [10, 5, 3]) {
+      const delay = expiry - minutos * 60_000 - Date.now();
+      if (delay <= 0) continue;
+      this.expiryTimeouts.push(setTimeout(() => {
+        if (!this.pendingOrder) return;
+        this.alertas.advertencia(this.translate.instant('CHECKOUT.EXPIRY_WARNING', { minutes: minutos }), undefined, 10_000);
+      }, delay));
+    }
+
+    const countdownDelay = expiry - 60_000 - Date.now();
+    if (countdownDelay <= 0) {
+      this.iniciarCuentaRegresiva(expiry);
+    } else {
+      this.expiryTimeouts.push(setTimeout(() => this.iniciarCuentaRegresiva(expiry), countdownDelay));
+    }
+  }
+
+  private iniciarCuentaRegresiva(expiry: number) {
+    if (!this.pendingOrder) return;
+    const actualizar = () => {
+      const segundos = Math.max(0, Math.ceil((expiry - Date.now()) / 1000));
+      const minutos = Math.floor(segundos / 60);
+      const restante = `${minutos}:${String(segundos % 60).padStart(2, '0')}`;
+      const texto = this.translate.instant('CHECKOUT.EXPIRY_COUNTDOWN', { time: restante });
+      if (this.countdownAlertId === null) {
+        this.countdownAlertId = this.alertas.advertenciaPersistente(texto);
+      } else {
+        this.alertas.actualizar(this.countdownAlertId, texto);
+      }
+      if (segundos === 0) {
+        this.limpiarAvisosExpiracion();
+        this.pendingOrder = null;
+        void this.router.navigate(['/carrito']);
+      }
+    };
+    actualizar();
+    this.countdownInterval = setInterval(actualizar, 1000);
+  }
+
+  private limpiarAvisosExpiracion() {
+    this.expiryTimeouts.forEach(timeout => clearTimeout(timeout));
+    this.expiryTimeouts = [];
+    if (this.countdownInterval !== null) clearInterval(this.countdownInterval);
+    this.countdownInterval = null;
+    if (this.countdownAlertId !== null) this.alertas.cerrar(this.countdownAlertId);
+    this.countdownAlertId = null;
   }
 
   private opcionesError(porDefecto: string): OpcionesError {

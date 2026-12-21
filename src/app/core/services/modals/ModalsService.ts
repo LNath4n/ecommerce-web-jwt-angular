@@ -50,6 +50,21 @@ export class AlertaService {
     this.mostrar('advertencia', titulo ?? this.translate.instant('ALERTS.WARNING_TITLE'), texto, duracionMs);
   }
 
+  advertenciaPersistente(texto: string, titulo?: string): number {
+    const id = ++this.contador;
+    this.alertas.update(actual => [...actual, {
+      id,
+      tipo: 'advertencia',
+      titulo: titulo ?? this.translate.instant('ALERTS.WARNING_TITLE'),
+      texto,
+    }]);
+    return id;
+  }
+
+  actualizar(id: number, texto: string) {
+    this.alertas.update(actual => actual.map(alerta => alerta.id === id ? { ...alerta, texto } : alerta));
+  }
+
   solicitarConfirmacion(
     titulo: string,
     texto: string,

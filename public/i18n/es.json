@@ -347,6 +347,8 @@
   },
   "CHECKOUT": {
     "CANCELLED": "Se canceló el pago. Puedes volver a intentarlo cuando quieras.",
+    "EXPIRY_WARNING": "Tu reserva vence en {{minutes}} minutos.",
+    "EXPIRY_COUNTDOWN": "Tu reserva vence en {{time}}. Completa el pago antes de que termine el tiempo.",
     "CONTINUE_TO_PAYMENT": "Continuar al pago",
     "EMPTY_MESSAGE": "Agrega productos al carrito antes de continuar.",
     "EMPTY_TITLE": "No hay productos para pagar",
