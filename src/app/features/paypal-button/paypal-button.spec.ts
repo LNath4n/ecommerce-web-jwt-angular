@@ -12,7 +12,7 @@ describe('PayPalButtonComponent', () => {
   let fixture: ComponentFixture<PayPalButtonComponent>;
   let options!: PayPalButtonOptions;
   const checkoutServiceMock = {
-    crearOrden: vi.fn().mockReturnValue(of({ orderId: 'PAYPAL-ORDER-1' })),
+    crearOrden: vi.fn().mockReturnValue(of({ orderId: 'PAYPAL-ORDER-1', expiresAt: '2026-12-21T18:00:00Z' })),
     confirmarPago: vi.fn().mockReturnValue(of({ orderId: 7, status: 'PAID' })),
     cancelarOrden: vi.fn().mockReturnValue(of(undefined)),
   };
@@ -58,7 +58,7 @@ describe('PayPalButtonComponent', () => {
     await options.onApprove({ orderID: 'PAYPAL-ORDER-1' });
 
     expect(checkoutServiceMock.crearOrden).toHaveBeenCalledOnce();
-    expect(orderCreated).toHaveBeenCalledWith('PAYPAL-ORDER-1');
+    expect(orderCreated).toHaveBeenCalledWith({ orderId: 'PAYPAL-ORDER-1', expiresAt: '2026-12-21T18:00:00Z' });
     expect(paymentApproved).toHaveBeenCalledOnce();
     expect(checkoutServiceMock.confirmarPago).toHaveBeenCalledWith('PAYPAL-ORDER-1');
     expect(paymentSuccess).toHaveBeenCalledWith({ orderId: 7, status: 'PAID' });

@@ -5,6 +5,7 @@ import { environment } from '@environments/environment';
 
 export interface CheckoutResponse {
   orderId: string;
+  expiresAt: string;
 }
 
 export interface CheckoutConfirmResponse {
