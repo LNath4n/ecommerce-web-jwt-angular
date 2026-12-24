@@ -29,6 +29,9 @@
       } @else {
       <a mat-list-item routerLink="/register" (click)="drawer.close()">{{ 'NAV.REGISTER' | translate }}</a>
       }
+      @if (isLoggedIn()) {
+      <a mat-list-item routerLink="/my-orders" (click)="drawer.close()">{{ 'NAV.ORDERS' | translate }}</a>
+      }
       <div class="drawer-bottom">
         @if (isLoggedIn()) {
         <div class="account-links">
@@ -197,10 +200,6 @@
   <a routerLink="/cart" routerLinkActive="active">
     <span class="icon-wrap"><svg lucideShoppingCart [size]="22"></svg></span>
     <span>{{ 'NAV.CART' | translate }}</span>
-  </a>
-  <a routerLink="/my-orders" routerLinkActive="active">
-    <span class="icon-wrap"><svg lucidePackage [size]="22"></svg></span>
-    <span>{{ 'NAV.ORDERS' | translate }}</span>
   </a>
   <a routerLink="/profile" routerLinkActive="active">
     <span class="icon-wrap"><svg lucideUser [size]="22"></svg></span>
