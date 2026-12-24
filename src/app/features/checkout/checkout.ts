@@ -145,8 +145,10 @@ export class Checkout implements OnInit, OnDestroy {
       return;
     }
 
-    this.favorites.toggle(item.productId);
-    this.alertas.exito(this.translate.instant('FAVORITES.ADDED'));
+    this.favorites.add(item.productId).subscribe({
+      next: () => this.alertas.exito(this.translate.instant('FAVORITES.ADDED')),
+      error: () => this.alertas.error(this.translate.instant('FAVORITES.ADD_ERROR')),
+    });
   }
 
   private programarAvisosExpiracion(expiresAt: string) {

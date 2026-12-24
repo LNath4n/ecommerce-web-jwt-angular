@@ -292,6 +292,70 @@
   margin-top: 1.25rem;
 }
 
+.relacionados-section {
+  margin: 3rem 0 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #dce5e4;
+}
+
+.relacionados-section .product-item {
+  position: relative;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.relacionados-section .product-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #eff2f1;
+}
+
+.relacionados-section .product-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  mix-blend-mode: multiply;
+}
+
+.relacionados-section .product-item h3 {
+  display: -webkit-box;
+  min-height: 2.5em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.relacionados-section .product-item .product-description {
+  display: -webkit-box;
+  height: 4.5em;
+  overflow: hidden;
+  color: #6a6a6a;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.relacionados-section .product-item .product-meta {
+  display: block;
+  min-height: 1.5em;
+  overflow: hidden;
+  color: #9a9a9a;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .resena-form {
   display: grid;
   gap: 0.65rem;
