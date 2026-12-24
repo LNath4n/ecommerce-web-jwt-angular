@@ -23,4 +23,5 @@ export interface CartResponse {
   items: CartItemResponse[];
   createdAt: string;
   subtotal: number;
+  invalidProductIds: number[];
 }

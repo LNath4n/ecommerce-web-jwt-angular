@@ -70,9 +70,17 @@
       <span class="detalle-marca" [title]="producto.platform || producto.type">
         {{ producto.platform || producto.type }}
       </span>
-      <h2 class="section-title product-detail-title mb-3" [title]="producto.name">
-        {{ producto.name }}
-      </h2>
+      <div class="detail-title-row">
+        <h2 class="section-title product-detail-title mb-3" [title]="producto.name">
+          {{ producto.name }}
+        </h2>
+        <button type="button" class="detail-favorite-button"
+          [class.is-active]="favorites.ids().has(producto.id)"
+          [attr.aria-label]="(favorites.ids().has(producto.id) ? 'FAVORITES.REMOVE' : 'FAVORITES.ADD') | translate"
+          [attr.aria-pressed]="favorites.ids().has(producto.id)" (click)="favorites.toggle(producto.id)">
+          <svg lucideHeart [size]="21" [attr.fill]="favorites.ids().has(producto.id) ? '#e4526f' : 'none'"></svg>
+        </button>
+      </div>
       <strong class="product-price detalle-precio">${{ producto.salePrice }}</strong>
       <small class="d-block mb-3">{{ 'PRODUCT_DETAIL.SALE_PRICE' | translate }}</small>
     </div>
@@ -103,9 +111,17 @@
           <span class="detalle-marca" [title]="producto.platform || producto.type">
             {{ producto.platform || producto.type }}
           </span>
-          <h2 class="section-title product-detail-title mb-3" [title]="producto.name">
-            {{ producto.name }}
-          </h2>
+          <div class="detail-title-row">
+            <h2 class="section-title product-detail-title mb-3" [title]="producto.name">
+              {{ producto.name }}
+            </h2>
+            <button type="button" class="detail-favorite-button"
+              [class.is-active]="favorites.ids().has(producto.id)"
+              [attr.aria-label]="(favorites.ids().has(producto.id) ? 'FAVORITES.REMOVE' : 'FAVORITES.ADD') | translate"
+              [attr.aria-pressed]="favorites.ids().has(producto.id)" (click)="favorites.toggle(producto.id)">
+              <svg lucideHeart [size]="21" [attr.fill]="favorites.ids().has(producto.id) ? '#e4526f' : 'none'"></svg>
+            </button>
+          </div>
           <strong class="product-price detalle-precio">${{ producto.salePrice }}</strong>
           <small class="d-block mb-4">{{ 'PRODUCT_DETAIL.SALE_PRICE' | translate }}</small>
           <ng-container [ngTemplateOutlet]="productInformation"></ng-container>

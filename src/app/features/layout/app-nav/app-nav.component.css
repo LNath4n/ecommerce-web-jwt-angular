@@ -3,10 +3,97 @@
   height: 100dvh;
 }
 
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 99999;
+  height: 5px;
+  overflow: hidden;
+  background: rgba(28, 43, 37, 0.55);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+.route-progress--leaving {
+  animation: route-progress-exit 240ms ease-in forwards;
+}
+
+.route-progress span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: #ffca28;
+  box-shadow: 0 0 6px rgba(255, 202, 40, 0.6);
+  animation: route-progress-slide 1s linear infinite;
+  transition: width 300ms ease-out;
+}
+
+.route-progress--complete span {
+  width: 100%;
+  animation: none;
+}
+
+@keyframes route-progress-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@keyframes route-progress-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-100%); }
+}
+
 .custom-navbar-cta {
   flex-direction: row;
   align-items: center;
   gap: 8px;
+}
+
+.site-footer {
+  margin-top: 0;
+  padding: 3.25rem 0 1.25rem;
+  background: #3b5d50;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.site-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.site-footer-brand { max-width: 390px; }
+.site-footer-logo {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+.site-footer-logo span { color: #f9bf29; }
+.site-footer-brand p { margin: 0.6rem 0 0; line-height: 1.65; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.site-footer-links a,
+.site-footer-top { color: #fff; text-decoration: none; transition: color 180ms ease; }
+.site-footer-links a:hover,
+.site-footer-top:hover { color: #f9bf29; }
+.site-footer-top { white-space: nowrap; }
+.site-footer-top span { margin-left: 0.35rem; color: #f9bf29; font-size: 1.2em; }
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767.98px) {
+  .site-footer { margin-top: 0; padding-top: 2.5rem; }
+  .site-footer-main { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 1.75rem; }
+  .site-footer-links { gap: 0.65rem 1.1rem; }
+  .site-footer-bottom { flex-direction: column; gap: 0.4rem; }
 }
 
 .custom-navbar .custom-navbar-cta li,
@@ -370,4 +457,3 @@
 .bottom-nav {
   z-index: 2;
 }
-

@@ -1,16 +1,16 @@
 import { TestBed } from '@angular/core/testing';
-import { CanActivateFn } from '@angular/router';
-import { cambiosSinGuardarGuard } from './cambios-sin-guardar-guard';
+import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { cambiosSinGuardarGuard, ComponenteConCambios } from './cambios-sin-guardar-guard';
 
 describe('cambiosSinGuardarGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => cambiosSinGuardarGuard(...guardParameters));
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-  });
-
-  it('should be created', () => {
-    expect(executeGuard).toBeTruthy();
+  it('allows navigation when there are no unsaved changes', () => {
+    const component: ComponenteConCambios = { hayCambiosSinGuardar: () => false };
+    const result = TestBed.runInInjectionContext(() => cambiosSinGuardarGuard(
+      component,
+      {} as ActivatedRouteSnapshot,
+      {} as RouterStateSnapshot,
+      {} as RouterStateSnapshot,
+    ));
+    expect(result).toBe(true);
   });
 });

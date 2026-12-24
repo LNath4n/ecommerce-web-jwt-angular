@@ -1,0 +1,48 @@
+<app-page-hero titulo="ABOUT.TITLE">
+  <p>{{ 'ABOUT.INTRO' | translate }}</p>
+</app-page-hero>
+
+<section class="about">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h2>{{ 'ABOUT.STORY_TITLE' | translate }}</h2>
+        <p>{{ 'ABOUT.STORY' | translate }}</p>
+      </div>
+
+      <div class="col-lg-6 offset-lg-1">
+        <div class="about-item">
+          <h3>{{ 'ABOUT.CATALOG_TITLE' | translate }}</h3>
+          <p>{{ 'ABOUT.CATALOG_TEXT' | translate }}</p>
+        </div>
+        <div class="about-item">
+          <h3>{{ 'ABOUT.ACCOUNT_TITLE' | translate }}</h3>
+          <p>{{ 'ABOUT.ACCOUNT_TEXT' | translate }}</p>
+        </div>
+        <div class="about-item">
+          <h3>{{ 'ABOUT.SECURITY_TITLE' | translate }}</h3>
+          <p>{{ 'ABOUT.SECURITY_TEXT' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-author">
+      <div class="about-author-info">
+        <h2>{{ 'ABOUT.AUTHOR_TITLE' | translate }}</h2>
+        <p>{{ 'ABOUT.AUTHOR_TEXT' | translate }}</p>
+        <ul class="about-tags">
+          <li>Angular</li>
+          <li>Spring Boot</li>
+          <li>TypeScript</li>
+          <li>JWT</li>
+        </ul>
+      </div>
+      <div class="about-links">
+        <a class="btn btn-secondary" href="https://github.com/LNath4n/ecommerce-web-jwt-angular" target="_blank"
+          rel="noopener">Frontend</a>
+        <a class="btn btn-white-outline" href="https://github.com/LNath4n/ecommerce-api-jwt-spring-boot" target="_blank"
+          rel="noopener">Backend</a>
+      </div>
+    </div>
+  </div>
+</section>

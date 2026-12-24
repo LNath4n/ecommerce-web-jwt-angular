@@ -63,6 +63,13 @@
             }
           </div>
 
+          <button type="button" class="favorite-action"
+            [class.is-favorite]="favorites.ids().has(producto.id)"
+            [attr.aria-label]="(favorites.ids().has(producto.id) ? 'FAVORITES.REMOVE' : 'FAVORITES.ADD') | translate"
+            (click)="$event.stopPropagation(); $event.preventDefault(); favorites.toggle(producto.id)">
+            <svg lucideHeart [size]="20" [attr.fill]="favorites.ids().has(producto.id) ? '#e4526f' : 'none'"></svg>
+          </button>
+
           <h3 class="product-title" [title]="producto.name">{{ producto.name }}</h3>
           <p class="product-description" [title]="producto.description || ''">
             {{ (producto.description || '') | slice:0:60 }}{{ (producto.description?.length ?? 0) > 60 ? '...' : '' }}
@@ -79,6 +86,7 @@
           </strong>
 
           <button type="button" class="icon-cross" [class.exito]="CarritoIdSuccess() === producto.id"
+            [disabled]="producto.stock <= 0"
             [attr.aria-label]="'PRODUCTS_PAGE.ADD_TO_CART' | translate"
             (click)="$event.stopPropagation(); $event.preventDefault(); agregarAlCarrito(producto.id)">
             @if (CarritoIdSuccess() === producto.id) {

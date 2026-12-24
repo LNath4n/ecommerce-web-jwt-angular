@@ -24,6 +24,9 @@
           <table class="table">
             <thead>
               <tr>
+                @if (carrito.invalidProductIds.length > 0) {
+                <th class="cart-status">{{ 'CART.STATUS' | translate }}</th>
+                }
                 <th class="product-thumbnail">{{ 'CART.IMAGE' | translate }}</th>
                 <th class="product-name">{{ 'CART.PRODUCT' | translate }}</th>
                 <th class="product-price">{{ 'CART.PRICE' | translate }}</th>
@@ -34,7 +37,22 @@
             </thead>
             <tbody>
               @for (item of carrito.items; track item.productId) {
-              <tr>
+              <tr [class.product-row-out-of-stock]="carrito.invalidProductIds.includes(item.productId)">
+                @if (carrito.invalidProductIds.length > 0) {
+                <td class="cart-status" [attr.data-label]="'CART.STATUS' | translate">
+                  <div class="cart-status-content">
+                    @if (carrito.invalidProductIds.includes(item.productId)) {
+                    <span class="cart-item-badge is-out" role="status">{{ 'CART.OUT_OF_STOCK' | translate }}</span>
+                    <button type="button" class="cart-item-save" (click)="confirmarMoverAFavoritos(item)">
+                      <svg lucideHeart [size]="14"></svg>
+                      {{ 'CART.STOCK_ZERO_FAVORITE_ACTION' | translate }}
+                    </button>
+                    } @else {
+                    <span class="cart-item-badge">{{ 'CART.AVAILABLE' | translate }}</span>
+                    }
+                  </div>
+                </td>
+                }
                 <td class="product-thumbnail">
                   @if (item.imageUrl && !imagenFallida(item.productId)) {
                   <img [src]="item.imageUrl" [alt]="item.name" class="img-fluid"
@@ -44,8 +62,10 @@
                   }
                 </td>
                 <td class="product-name">
-                  <h2 class="h5 text-black">{{ item.name }}</h2>
-                  <small>{{ item.sku }}</small>
+                  <div class="cart-item-name">
+                    <h2 class="h5 text-black mb-1">{{ item.name }}</h2>
+                    <small>{{ item.sku }}</small>
+                  </div>
                 </td>
                 <td class="product-price" [attr.data-label]="'CART.PRICE' | translate"
                   [attr.aria-label]="'CART.PRICE' | translate">
@@ -71,7 +91,9 @@
                 </td>
                 <td class="product-total" [attr.data-label]="'CART.TOTAL' | translate"
                   [attr.aria-label]="'CART.TOTAL' | translate">
-                  {{ item.quantity * item.salePrice | currency:'MXN' }}
+                  <span class="money-value" [class.money-change]="totalesAnimando().has(item.productId)">
+                    {{ item.quantity * item.salePrice | currency:'MXN' }}
+                  </span>
                 </td>
                 <td class="product-remove" [attr.data-label]="'CART.REMOVE' | translate"
                   [attr.aria-label]="'CART.REMOVE' | translate">
@@ -105,7 +127,9 @@
                 <span class="text-black">{{ 'CART.SUBTOTAL' | translate }}</span>
               </div>
               <div class="col-6 text-end">
-                <strong class="text-black">{{ carrito.subtotal | currency:'MXN' }}</strong>
+                <strong class="text-black money-value" [class.money-change]="subtotalAnimando()">
+                  {{ carrito.subtotal | currency:'MXN' }}
+                </strong>
               </div>
             </div>
             <div class="row">

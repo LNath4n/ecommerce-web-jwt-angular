@@ -5,12 +5,14 @@
   },
   "NAV": {
     "ADMINISTRATION": "Administrar",
+    "ABOUT": "Acerca de",
     "ADMIN_CODES": "Administrar códigos",
     "ADMIN_OPTIONS": "Opciones de administración",
     "ADMIN_PRODUCTS": "Administrar productos",
     "CART": "Mi carrito",
     "BACK_TO_TOP": "Volver al inicio de la página",
     "FEATURED": "Destacados",
+    "FAVORITES": "Favoritos",
     "LANGUAGE": "Idioma",
     "LOGIN": "Iniciar sesión",
     "LOGOUT": "Cerrar sesión",
@@ -23,11 +25,13 @@
     "SETTINGS": "Ajustes"
   },
   "PAGE_TITLES": {
+    "ABOUT": "Acerca de Kodly",
     "ADMIN_CODES": "Administrar códigos",
     "ADMIN_PRODUCTS": "Administrar productos",
     "CART": "Mi carrito",
     "CHECKOUT": "Finalizar compra",
     "FEATURED": "Productos destacados",
+    "FAVORITES": "Favoritos",
     "FORGOT_PASSWORD": "Recuperar contraseña",
     "LOGIN": "Iniciar sesión",
     "ORDERS": "Mis compras",
@@ -312,12 +316,15 @@
     "REMOVE_CONFIRM_TITLE": "¿Quitar producto?",
     "REMOVE_CONFIRM_TEXT": "¿Quieres quitar {{name}} del carrito?",
     "MAX_CHANGE": "Solo puedes cambiar hasta {{max}} unidades por actualización",
+    "STATUS": "Estado",
+    "AVAILABLE": "Disponible",
     "CART_TOTAL": "Total del carrito",
     "DECREASE_QUANTITY": "Disminuir cantidad",
     "EMPTY_MESSAGE": "Agrega productos para verlos aquí.",
     "EMPTY_TITLE": "Tu carrito está vacío",
     "IMAGE": "Imagen",
     "INCREASE_QUANTITY": "Aumentar cantidad",
+    "INVALID_PRODUCT_MESSAGE": "Agotado. Puedes guardarlo en favoritos.",
     "LOAD_ERROR": "No se pudo cargar el carrito.",
     "PRICE": "Precio",
     "PRODUCT": "Producto",
@@ -326,11 +333,16 @@
     "REMOVE_ERROR": "No se pudo quitar el producto.",
     "REMOVE_FROM_CART": "Quitar del carrito",
     "REMOVE_SUCCESS": "Producto quitado del carrito.",
+    "OUT_OF_STOCK": "Agotado",
     "RETRY": "Reintentar",
     "SUBTOTAL": "Subtotal",
     "TITLE": "Carrito",
     "TOTAL": "Total",
     "UPDATE_QUANTITY_ERROR": "No se pudo actualizar la cantidad. Revisa la cantidad y el stock disponible.",
+    "STOCK_ZERO_TITLE": "Producto agotado",
+    "STOCK_ZERO_FAVORITE_MESSAGE": "{{name}} se quedó sin existencias. ¿Quieres quitarlo del carrito y guardarlo en favoritos?",
+    "STOCK_ZERO_FAVORITE_ACTION": "Quitar y guardar",
+    "MOVED_TO_FAVORITES": "Producto quitado del carrito y guardado en favoritos.",
     "VIEW_PRODUCTS": "Ver productos",
     "ERRORS": {
       "NETWORK": "No se pudo conectar con el servidor. Revisa tu conexión.",
@@ -355,6 +367,9 @@
     "ITEM": "Producto",
     "LOAD_ERROR": "No se pudo cargar el resumen de compra.",
     "LOADING": "Cargando resumen de compra...",
+    "OUT_OF_STOCK_TITLE": "Producto agotado",
+    "OUT_OF_STOCK_FAVORITE_MESSAGE": "{{product}} se quedó sin existencias. ¿Quieres guardarlo en favoritos?",
+    "OUT_OF_STOCK_FAVORITE_ACTION": "Guardar en favoritos",
     "PAYMENT_ERROR": "No se pudo completar el pago. Inténtalo de nuevo.",
     "PAYMENT_SUCCESS": "Pago confirmado. Número de pedido: {{orderId}}.",
     "QUANTITY": "Cantidad",
@@ -382,6 +397,14 @@
       "SERVER_PAYMENT": "No pudimos completar el pago. Antes de reintentar, revisa en «Mis compras» si el cobro se registró.",
       "FIELD_ORDERID": "No se pudo identificar la orden de pago."
     }
+  },
+  "FAVORITES": {
+    "ADD": "Agregar a favoritos",
+    "ADD_ERROR": "No se pudo guardar en favoritos; el producto sigue en el carrito.",
+    "ADDED": "Producto agregado a favoritos.",
+    "ALREADY": "Este producto ya estaba en tus favoritos.",
+    "REMOVE": "Quitar de favoritos",
+    "EMPTY": "Aún no agregas productos a tus favoritos."
   },
   "ORDERS": {
     "BACK_TO_ORDERS": "Volver a mis compras",
@@ -549,6 +572,26 @@
     "NO_TOKEN_TITLE": "Enlace incompleto",
     "NO_TOKEN_MESSAGE": "No encontramos el código de verificación en el enlace. Revisa que lo hayas copiado completo.",
     "BACK": "Volver al inicio"
+  },
+  "ABOUT": {
+    "TITLE": "Acerca de Kodly",
+    "INTRO": "Una tienda en línea para encontrar lo que buscas y comprarlo sin complicaciones.",
+    "STORY_TITLE": "Comprar debería ser fácil",
+    "STORY": "Con esa idea hicimos Kodly: ves los productos, los agregas a tu carrito y sigues tus compras, todo en el mismo lugar.",
+    "CATALOG_TITLE": "Encuentra lo tuyo",
+    "CATALOG_TEXT": "Recorre el catálogo, mira los detalles y descubre los destacados.",
+    "ACCOUNT_TITLE": "Tus compras a la mano",
+    "ACCOUNT_TEXT": "Crea tu cuenta para usar el carrito y revisar lo que has pedido.",
+    "SECURITY_TITLE": "Tu cuenta es tuya",
+    "SECURITY_TEXT": "Tu perfil y tus compras están protegidos con inicio de sesión.",
+    "AUTHOR_TITLE": "¿Cómo está hecho?",
+    "AUTHOR_TEXT": "Tienda en Angular conectada a su propia API.\nÉchale un ojo al código en GitHub."
+  },
+  "FOOTER": {
+    "DESCRIPTION": "Tu tienda de confianza para encontrar lo que necesitas.",
+    "NAVIGATION": "Enlaces del sitio",
+    "BACK_TO_TOP": "Volver arriba",
+    "RIGHTS": "Todos los derechos reservados."
   },
   "ALERTS": {
     "SUCCESS_TITLE": "¡Listo!",

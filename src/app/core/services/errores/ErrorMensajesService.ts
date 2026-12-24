@@ -47,11 +47,13 @@ export class ErrorMensajesService {
     // Texto del error: body text/plain, o "message" / "error" si el body es JSON
     const texto = typeof body === 'string'
       ? body
-      : typeof body?.message === 'string'
-        ? body.message
-        : typeof body?.error === 'string'
-          ? body.error
-          : '';
+      : typeof body?.detail === 'string'
+        ? body.detail
+        : typeof body?.message === 'string'
+          ? body.message
+          : typeof body?.error === 'string'
+            ? body.error
+            : '';
 
     const campos: Record<string, string> | undefined =
       body && typeof body === 'object' ? body.errors : undefined;

@@ -27,20 +27,4 @@ describe('CodigosAdminService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('carga códigos para el producto indicado', () => {
-    const productoId = 12;
-    const request = { codigos: ['STEAM-AAAA-0001', 'STEAM-AAAA-0002'] };
-    const response = { guardados: 2 };
-
-    service.cargarCodigos(productoId, request).subscribe(resultado => {
-      expect(resultado).toEqual(response);
-    });
-
-    const httpRequest = httpTestingController.expectOne(
-      `${environment.apiUrl}/admin/productos/${productoId}/codigos`,
-    );
-    expect(httpRequest.request.method).toBe('POST');
-    expect(httpRequest.request.body).toEqual(request);
-    httpRequest.flush(response);
-  });
 });

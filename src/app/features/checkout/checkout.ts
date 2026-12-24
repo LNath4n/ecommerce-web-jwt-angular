@@ -2,13 +2,14 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { CartResponse } from '@core/models/carrito/carritoModels';
+import { CartItemResponse, CartResponse } from '@core/models/carrito/carritoModels';
 import {
   CheckoutResponse,
   CheckoutConfirmResponse,
   CheckoutService,
 } from '@core/services/checkout/checkout.service';
 import { CarritosService } from '@core/services/carrito/CarritosService';
+import { FavoritesService } from '@core/services/favorites/implementatios/FavoritesService';
 import { ErrorMensajesService, OpcionesError } from '@core/services/errores/ErrorMensajesService';
 import { reglasStock } from '@core/services/errores/reglas-error';
 import { PayPalButtonComponent } from '../paypal-button/paypal-button';
@@ -24,6 +25,7 @@ import { AlertaService } from '@core/services/modals/ModalsService';
 })
 export class Checkout implements OnInit, OnDestroy {
   private readonly carritosService = inject(CarritosService);
+  private readonly favorites = inject(FavoritesService);
   private readonly checkoutService = inject(CheckoutService);
   private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
@@ -99,7 +101,52 @@ export class Checkout implements OnInit, OnDestroy {
   }
 
   pagoConError(error: unknown) {
-    this.mensajePago.set(this.errores.resolver(error, this.opcionesError('CHECKOUT.PAYMENT_ERROR')));
+    const productoAgotado = this.productoSinStock(error);
+    if (productoAgotado) {
+      this.mensajePago.set(null);
+      void this.ofrecerGuardarFavorito(productoAgotado);
+      return;
+    }
+
+    const mensaje = this.errores.resolver(error, this.opcionesError('CHECKOUT.PAYMENT_ERROR'));
+    this.mensajePago.set(null);
+    this.alertas.error(mensaje);
+  }
+
+  private productoSinStock(error: unknown): CartItemResponse | null {
+    if (!this.errores.tieneStatus(error, 400)) return null;
+
+    const mensaje = this.carritosService.obtenerMensajeError(error) ?? '';
+    if (!/(?:only\s+0\b.*(?:in stock|available)|stock\D*0(?:\D|$))/i.test(mensaje)) return null;
+
+    const nombreBackend = mensaje.match(/Cannot (?:add|have) \d+ units? of (.+?);\s*only 0 (?:are|is) in stock/i)?.[1]
+      .trim()
+      .replace(/^["'“”]+|["'“”]+$/g, '');
+    const items = this.carrito()?.items ?? [];
+    if (nombreBackend) {
+      const nombreNormalizado = nombreBackend.toLocaleLowerCase();
+      const coincidencia = items.find(item => item.name.trim().toLocaleLowerCase() === nombreNormalizado);
+      if (coincidencia) return coincidencia;
+    }
+
+    return items.length === 1 ? items[0] : null;
+  }
+
+  private async ofrecerGuardarFavorito(item: CartItemResponse) {
+    const confirmada = await this.alertas.solicitarConfirmacion(
+      this.translate.instant('CHECKOUT.OUT_OF_STOCK_TITLE'),
+      this.translate.instant('CHECKOUT.OUT_OF_STOCK_FAVORITE_MESSAGE', { product: item.name }),
+      this.translate.instant('CHECKOUT.OUT_OF_STOCK_FAVORITE_ACTION'),
+    );
+    if (!confirmada) return;
+
+    if (this.favorites.ids().has(item.productId)) {
+      this.alertas.exito(this.translate.instant('FAVORITES.ALREADY'));
+      return;
+    }
+
+    this.favorites.toggle(item.productId);
+    this.alertas.exito(this.translate.instant('FAVORITES.ADDED'));
   }
 
   private programarAvisosExpiracion(expiresAt: string) {

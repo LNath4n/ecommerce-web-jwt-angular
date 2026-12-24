@@ -5,12 +5,14 @@
   },
   "NAV": {
     "ADMINISTRATION": "Administration",
+    "ABOUT": "About",
     "ADMIN_CODES": "Manage codes",
     "ADMIN_OPTIONS": "Administration options",
     "ADMIN_PRODUCTS": "Manage products",
     "CART": "My cart",
     "BACK_TO_TOP": "Back to top",
     "FEATURED": "Featured",
+    "FAVORITES": "Favorites",
     "LANGUAGE": "Language",
     "LOGIN": "Log in",
     "LOGOUT": "Log out",
@@ -23,11 +25,13 @@
     "SETTINGS": "Settings"
   },
   "PAGE_TITLES": {
+    "ABOUT": "About Kodly",
     "ADMIN_CODES": "Manage codes",
     "ADMIN_PRODUCTS": "Manage products",
     "CART": "My cart",
     "CHECKOUT": "Checkout",
     "FEATURED": "Featured products",
+    "FAVORITES": "Favorites",
     "FORGOT_PASSWORD": "Forgot password",
     "LOGIN": "Log in",
     "ORDERS": "My orders",
@@ -312,12 +316,15 @@
     "REMOVE_CONFIRM_TITLE": "Remove product?",
     "REMOVE_CONFIRM_TEXT": "Do you want to remove {{name}} from your cart?",
     "MAX_CHANGE": "You can only change up to {{max}} units per update",
+    "STATUS": "Status",
+    "AVAILABLE": "Available",
     "CART_TOTAL": "Cart total",
     "DECREASE_QUANTITY": "Decrease quantity",
     "EMPTY_MESSAGE": "Add products to see them here.",
     "EMPTY_TITLE": "Your cart is empty",
     "IMAGE": "Image",
     "INCREASE_QUANTITY": "Increase quantity",
+    "INVALID_PRODUCT_MESSAGE": "Out of stock. You can save it to favorites.",
     "LOAD_ERROR": "Could not load the cart.",
     "PRICE": "Price",
     "PRODUCT": "Product",
@@ -326,11 +333,16 @@
     "REMOVE_ERROR": "Could not remove the product.",
     "REMOVE_FROM_CART": "Remove from cart",
     "REMOVE_SUCCESS": "Product removed from cart.",
+    "OUT_OF_STOCK": "Out of stock",
     "RETRY": "Try again",
     "SUBTOTAL": "Subtotal",
     "TITLE": "Cart",
     "TOTAL": "Total",
     "UPDATE_QUANTITY_ERROR": "Could not update the quantity. Check the quantity and available stock.",
+    "STOCK_ZERO_TITLE": "Product out of stock",
+    "STOCK_ZERO_FAVORITE_MESSAGE": "{{name}} is out of stock. Do you want to remove it from your cart and save it to favorites?",
+    "STOCK_ZERO_FAVORITE_ACTION": "Remove and save",
+    "MOVED_TO_FAVORITES": "Product removed from cart and saved to favorites.",
     "VIEW_PRODUCTS": "View products",
     "ERRORS": {
       "NETWORK": "Could not connect to the server. Check your connection.",
@@ -355,6 +367,9 @@
     "ITEM": "Product",
     "LOAD_ERROR": "Could not load the order summary.",
     "LOADING": "Loading order summary...",
+    "OUT_OF_STOCK_TITLE": "Product out of stock",
+    "OUT_OF_STOCK_FAVORITE_MESSAGE": "{{product}} is out of stock. Would you like to save it to your favorites?",
+    "OUT_OF_STOCK_FAVORITE_ACTION": "Save to favorites",
     "PAYMENT_ERROR": "Could not complete the payment. Please try again.",
     "PAYMENT_SUCCESS": "Payment confirmed. Order number: {{orderId}}.",
     "QUANTITY": "Quantity",
@@ -382,6 +397,14 @@
       "SERVER_PAYMENT": "We couldn't complete the payment. Before retrying, check \"My orders\" to see if the charge went through.",
       "FIELD_ORDERID": "The payment order could not be identified."
     }
+  },
+  "FAVORITES": {
+    "ADD": "Add to favorites",
+    "ADD_ERROR": "Could not save to favorites; the product is still in your cart.",
+    "ADDED": "Product added to favorites.",
+    "ALREADY": "This product is already in your favorites.",
+    "REMOVE": "Remove from favorites",
+    "EMPTY": "You haven't added any favorites yet."
   },
   "ORDERS": {
     "BACK_TO_ORDERS": "Back to my orders",
@@ -549,6 +572,26 @@
     "NO_TOKEN_TITLE": "Incomplete link",
     "NO_TOKEN_MESSAGE": "We couldn't find the verification code in the link. Make sure you copied it completely.",
     "BACK": "Back to home"
+  },
+  "ABOUT": {
+    "TITLE": "About Kodly",
+    "INTRO": "An online shop where you can find what you need and buy it without the hassle.",
+    "STORY_TITLE": "Shopping should be easy",
+    "STORY": "That's the idea behind Kodly: browse products, add them to your cart, and keep track of your purchases, all in one place.",
+    "CATALOG_TITLE": "Find your thing",
+    "CATALOG_TEXT": "Browse the catalog, check the details, and discover featured picks.",
+    "ACCOUNT_TITLE": "Your purchases at hand",
+    "ACCOUNT_TEXT": "Create an account to use the cart and review your orders.",
+    "SECURITY_TITLE": "Your account is yours",
+    "SECURITY_TEXT": "Your profile and purchases are protected behind sign-in.",
+    "AUTHOR_TITLE": "How is it built?",
+    "AUTHOR_TEXT": "An Angular shop connected to its own API.\nTake a look at the code on GitHub."
+  },
+  "FOOTER": {
+    "DESCRIPTION": "Your trusted shop for finding what you need.",
+    "NAVIGATION": "Site links",
+    "BACK_TO_TOP": "Back to top",
+    "RIGHTS": "All rights reserved."
   },
   "ALERTS": {
     "SUCCESS_TITLE": "Done!",

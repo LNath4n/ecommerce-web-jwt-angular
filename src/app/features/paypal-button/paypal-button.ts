@@ -37,6 +37,7 @@ export class PayPalButtonComponent implements AfterViewInit {
   private readonly sdk = inject(PayPalSdkService);
   private readonly checkoutService = inject(CheckoutService);
   private paypalButtons: PayPalButtonsInstance | null = null;
+  private errorCreandoOrdenEmitido = false;
 
   async ngAfterViewInit() {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -47,12 +48,19 @@ export class PayPalButtonComponent implements AfterViewInit {
 
       const options: PayPalButtonOptions = {
         createOrder: async () => {
-          const response = await firstValueFrom(this.checkoutService.crearOrden());
-          if (!response.orderId.trim()) {
-            throw new Error('PAYPAL_ORDER_ID_MISSING');
+          this.errorCreandoOrdenEmitido = false;
+          try {
+            const response = await firstValueFrom(this.checkoutService.crearOrden());
+            if (!response.orderId.trim()) {
+              throw new Error('PAYPAL_ORDER_ID_MISSING');
+            }
+            this.orderCreated.emit(response);
+            return response.orderId;
+          } catch (error) {
+            this.errorCreandoOrdenEmitido = true;
+            this.paymentError.emit(error);
+            throw error;
           }
-          this.orderCreated.emit(response);
-          return response.orderId;
         },
         onApprove: async ({ orderID }) => {
           this.paymentApproved.emit();
@@ -75,7 +83,13 @@ export class PayPalButtonComponent implements AfterViewInit {
             this.paymentError.emit(error);
           }
         },
-        onError: error => this.paymentError.emit(error),
+        onError: error => {
+          if (this.errorCreandoOrdenEmitido) {
+            this.errorCreandoOrdenEmitido = false;
+            return;
+          }
+          this.paymentError.emit(error);
+        },
       };
 
       this.paypalButtons = paypal.Buttons(options);

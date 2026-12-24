@@ -1,3 +1,11 @@
+@if (isNavigating()) {
+  <div class="route-progress" [class.route-progress--complete]="navigationComplete()"
+    [class.route-progress--leaving]="progressLeaving()"
+    role="progressbar" aria-label="Cargando página" [attr.aria-valuenow]="navigationComplete() ? 100 : null">
+    <span></span>
+  </div>
+}
+
 <mat-sidenav-container class="sidenav-container">
 
   <!-- Drawer (solo mobile): lo secundario -->
@@ -21,6 +29,7 @@
       } @else {
       <a mat-list-item routerLink="/register" (click)="drawer.close()">{{ 'NAV.REGISTER' | translate }}</a>
       }
+      <a mat-list-item routerLink="/favorites" (click)="drawer.close()">{{ 'NAV.FAVORITES' | translate }}</a>
 
       <div class="drawer-bottom">
         @if (isLoggedIn()) {
@@ -51,7 +60,7 @@
     <nav class="custom-navbar navbar navbar-expand-md navbar-dark bg-dark" aria-label="FerreViky navigation bar">
 
       <div class="container">
-        <a class="navbar-brand me-auto" routerLink="/">Angular<span>.</span></a>
+        <a class="navbar-brand me-auto" routerLink="/">Kodly<span>.</span></a>
 
         <button class="navbar-toggler" type="button" aria-label="Toggle navigation" (click)="drawer.toggle()">
           <span class="navbar-toggler-icon"></span>
@@ -93,6 +102,12 @@
                 <button type="button" [attr.aria-pressed]="translate.currentLang() === 'es'"
                   (click)="changeLanguage('es')">{{ 'LANGUAGES.SPANISH' | translate }}</button>
               </div>
+            </li>
+            <li>
+              <a class="nav-link" routerLink="/favorites" routerLinkActive="active"
+                [attr.title]="'NAV.FAVORITES' | translate" [attr.aria-label]="'NAV.FAVORITES' | translate">
+                <svg lucideHeart color="#fff" [size]="22"></svg>
+              </a>
             </li>
             @if (isAdmin()) {
             <li class="admin-menu-item" routerLinkActive="active">
@@ -143,16 +158,38 @@
       <router-outlet />
     </div>
 
+    <footer class="site-footer">
+      <div class="container site-footer-main">
+        <div class="site-footer-brand">
+          <a class="site-footer-logo" routerLink="/">Kodly<span>.</span></a>
+          <p>{{ 'FOOTER.DESCRIPTION' | translate }}</p>
+        </div>
+        <nav class="site-footer-links" [attr.aria-label]="'FOOTER.NAVIGATION' | translate">
+          <a routerLink="/productos">{{ 'NAV.PRODUCTS' | translate }}</a>
+          <a routerLink="/productos/destacados">{{ 'NAV.FEATURED' | translate }}</a>
+          <a routerLink="/about">{{ 'NAV.ABOUT' | translate }}</a>
+          <a routerLink="/carrito">{{ 'NAV.CART' | translate }}</a>
+        </nav>
+        <a class="site-footer-top" href="#top" (click)="scrollToTop($event)">
+          {{ 'FOOTER.BACK_TO_TOP' | translate }} <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+      <div class="container site-footer-bottom">
+        <span>© {{ currentYear }} Kodly</span>
+        <span>{{ 'FOOTER.RIGHTS' | translate }}</span>
+      </div>
+    </footer>
+
   <!-- Barra inferior (solo mobile): lo principal -->
-<nav class="bottom-nav d-md-none" [attr.aria-label]="'NAV.MENU' | translate">
-  <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-    <span class="icon-wrap"><svg lucideStore [size]="22"></svg></span>
-    <span>{{ 'NAV.PRODUCTS' | translate }}</span>
-  </a>
-  <a routerLink="/products/featured" routerLinkActive="active">
-    <span class="icon-wrap"><svg lucideStar [size]="22"></svg></span>
-    <span>{{ 'NAV.FEATURED' | translate }}</span>
-  </a>
+  <nav class="bottom-nav d-md-none" [attr.aria-label]="'NAV.MENU' | translate">
+    <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="icon-wrap"><svg lucideStore [size]="22"></svg></span>
+      <span>{{ 'NAV.PRODUCTS' | translate }}</span>
+    </a>
+    <a routerLink="/products/featured" routerLinkActive="active">
+      <span class="icon-wrap"><svg lucideStar [size]="22"></svg></span>
+      <span>{{ 'NAV.FEATURED' | translate }}</span>
+    </a>
 
   @if (isLoggedIn()) {
   <a routerLink="/cart" routerLinkActive="active">
@@ -177,4 +214,3 @@
 
   </mat-sidenav-content>
 </mat-sidenav-container>
-
