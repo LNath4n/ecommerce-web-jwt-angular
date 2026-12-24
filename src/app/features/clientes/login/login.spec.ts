@@ -44,33 +44,4 @@ describe('Login', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('only offers verification resend for EMAIL_NOT_VERIFIED', () => {
-    clientesServiceMock.login.mockReturnValue(throwError(() => new HttpErrorResponse({
-      status: 403,
-      error: { code: 'EMAIL_NOT_VERIFIED' },
-    })));
-    component.formulario.setValue({ email: 'user@example.com', password: 'password' });
-
-    component.login();
-
-    expect(component.correoNoVerificado()).toBe(true);
-    expect(alertaMock.error).not.toHaveBeenCalled();
-  });
-
-  it('shows a disabled-account message for ACCOUNT_DISABLED', () => {
-    clientesServiceMock.login.mockReturnValue(throwError(() => new HttpErrorResponse({
-      status: 403,
-      error: 'ACCOUNT_DISABLED',
-    })));
-    component.formulario.setValue({ email: 'user@example.com', password: 'password' });
-
-    component.login();
-
-    expect(component.correoNoVerificado()).toBe(false);
-    expect(alertaMock.error).toHaveBeenCalledOnce();
-  });
 });

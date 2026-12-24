@@ -5,7 +5,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LucidePackage } from '@lucide/angular';
+import { LucideHeart, LucidePackage } from '@lucide/angular';
 import { PublicProductResponse } from '@core/models/producto/productoModels';
 import {PageHero} from '../../layout/page-hero/page-hero';
 import { BackToTop } from '@shared/back-to-top/back-to-top';
@@ -17,6 +17,7 @@ import {
   ReviewSummary,
 } from '@core/models/producto/resenaModels';
 import { ProductosService } from '@core/services/producto/ProductosService';
+import { FavoritesService } from '@core/services/favorites/implementatios/FavoritesService';
 import { ResenasService } from '@core/services/producto/ResenasService';
 import { AuthService } from '@core/services/auth/auth';
 import { CarritosService } from '@core/services/carrito/CarritosService';
@@ -38,6 +39,7 @@ type ProductoEstado =
     DatePipe,
     NgTemplateOutlet,
     RouterLink,
+    LucideHeart,
     LucidePackage,
     ReactiveFormsModule,
     TranslatePipe,
@@ -49,6 +51,7 @@ type ProductoEstado =
 export class UnProducto {
  
   private productosService = inject(ProductosService);
+  readonly favorites = inject(FavoritesService);
   private resenasService = inject(ResenasService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);

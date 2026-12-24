@@ -2,6 +2,42 @@
   padding-top: 4rem;
 }
 
+.detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.detail-title-row .product-detail-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-favorite-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-top: 0.2rem;
+  border: 1px solid #dce5e4;
+  border-radius: 50%;
+  background: #fff;
+  color: #3b5d50;
+  box-shadow: 0 4px 14px rgba(28, 43, 37, 0.1);
+  cursor: pointer;
+  transition: transform 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.detail-favorite-button:hover { transform: scale(1.07); }
+.detail-favorite-button.is-active { color: #e4526f; border-color: #e9a0af; }
+.detail-favorite-button:focus-visible { outline: 3px solid #3b5d50; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-favorite-button { transition: none; }
+}
+
 .detalle-imagen {
   position: relative;
   display: flex;

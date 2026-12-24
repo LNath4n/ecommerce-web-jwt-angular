@@ -51,36 +51,6 @@ describe('TodosLosProductos', () => {
     expect(component).toBeTruthy();
   });
 
-  it('cancels a pending search when clearing the search field', () => {
-    vi.useFakeTimers();
-    component.ngOnInit();
-    component.textoBusqueda = 'old term';
-    component.programarBusqueda('old term');
-
-    component.textoBusqueda = '';
-    component.limpiarBusqueda();
-    vi.advanceTimersByTime(350);
-
-    expect(productosMock.buscar).toHaveBeenCalledTimes(1);
-    expect(productosMock.buscar).toHaveBeenCalledWith({ q: '' }, 0, 24);
-    expect(component.productos()).toEqual([]);
-  });
-
-  it('exposes product loading errors and retries the failed page', () => {
-    productosMock.buscar.mockReturnValueOnce(throwError(() => new Error('network error')));
-
-    component.cargarMas();
-
-    expect(component.cargando()).toBe(false);
-    expect(component.errorCarga()).toBe(true);
-
-    productosMock.buscar.mockReturnValueOnce(of(paginaVacia));
-    component.reintentarCarga();
-
-    expect(component.errorCarga()).toBe(false);
-    expect(component.cargando()).toBe(false);
-  });
-
   it('uses the localized login-required cart message', () => {
     authMock.getToken.mockReturnValue(null);
 

@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, DestroyRef, effect, ElementRef, inject, signal } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { AsyncPipe } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -12,10 +12,17 @@ import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { AuthService } from '@core/services/auth/auth';
 import { ClientesService } from '@core/services/cliente/ClientesService';
-import { Router } from '@angular/router';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  NavigationStart,
+  Router,
+} from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LucideLogIn } from '@lucide/angular';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideStore, LucideStar, LucideX } from '@lucide/angular';
+import { LucideStore, LucideStar, LucideX, LucideHeart } from '@lucide/angular';
 import {
   LucideUser,
   LucideShoppingCart,
@@ -31,7 +38,7 @@ import {
   styleUrls: ['./app-nav.component.css', '../../../../styles/bootstrap.min.css', '../../../../styles/style.css'],
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideLayoutDashboard, LucideSettings,
     MatToolbarModule,
-    MatButtonModule, LucideUser, LucideShoppingCart, LucideLogOut, LucidePackage,
+    MatButtonModule, LucideUser, LucideShoppingCart, LucideLogOut, LucidePackage, LucideHeart,
     MatSidenavModule,
     MatListModule, LucideStore, LucideStar, LucideX,
     MatIconModule,
@@ -41,11 +48,21 @@ import {
 })
 export class AppNavComponent {
 
+  private readonly host = inject(ElementRef<HTMLElement>);
+
   readonly LucideUser = LucideUser;
   readonly LucideShoppingCart = LucideShoppingCart;
   readonly LucideLogOut = LucideLogOut;
   readonly LucideLogIn = LucideLogIn;
   settingsOpen = false;
+  readonly currentYear = new Date().getFullYear();
+
+  scrollToTop(event: Event) {
+    event.preventDefault();
+    this.host.nativeElement
+      .querySelector('mat-sidenav-content')
+      ?.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   private settingsPointerType: string | null = null;
 
   readonly translate = inject(TranslateService);
@@ -53,6 +70,44 @@ export class AppNavComponent {
   private authService = inject(AuthService);
   private clientesService = inject(ClientesService);
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+  readonly isNavigating = signal(false);
+  readonly navigationComplete = signal(false);
+  readonly progressLeaving = signal(false);
+  private navigationStartedAt = 0;
+  private hideProgressTimeout?: ReturnType<typeof setTimeout>;
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.hideProgressTimeout) clearTimeout(this.hideProgressTimeout);
+    });
+    this.router.events
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(event => {
+        if (event instanceof NavigationStart) {
+          if (this.hideProgressTimeout) clearTimeout(this.hideProgressTimeout);
+          this.navigationStartedAt = Date.now();
+          this.navigationComplete.set(false);
+          this.progressLeaving.set(false);
+          this.isNavigating.set(true);
+        } else if (
+          event instanceof NavigationEnd ||
+          event instanceof NavigationCancel ||
+          event instanceof NavigationError
+        ) {
+          this.navigationComplete.set(true);
+          const visibleFor = Date.now() - this.navigationStartedAt;
+          // Keep quick navigations visible long enough to notice the completed bar.
+          const remaining = Math.max(350, 600 - visibleFor);
+          this.hideProgressTimeout = setTimeout(() => {
+            this.progressLeaving.set(true);
+            this.hideProgressTimeout = setTimeout(() => {
+              this.isNavigating.set(false);
+              this.progressLeaving.set(false);
+            }, 240);
+          }, remaining);
+        }
+      });
+  }
   isLoggedIn = this.authService.isLoggedIn;
   isAdmin = this.authService.isAdmin;
 

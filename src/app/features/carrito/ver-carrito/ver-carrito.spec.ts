@@ -16,6 +16,7 @@ describe('VerCarrito', () => {
       items: [],
       createdAt: '',
       subtotal: 0,
+      invalidProductIds: [],
     })),
     actualizar: vi.fn(),
     eliminar: vi.fn(),

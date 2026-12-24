@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
-import { LucidePackage, LucideSearch,LucideCheck } from '@lucide/angular';
+import { LucideHeart, LucidePackage, LucideSearch,LucideCheck } from '@lucide/angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProductosService } from '@core/services/producto/ProductosService';
+import { FavoritesService } from '@core/services/favorites/implementatios/FavoritesService';
 import { CarritosService } from '@core/services/carrito/CarritosService';
 import { AuthService } from '@core/services/auth/auth';
 import { ProductOrder, PublicProductResponse } from '@core/models/producto/productoModels';
@@ -15,13 +16,14 @@ import{SlicePipe, DecimalPipe} from '@angular/common';
 import { BackToTop } from '@shared/back-to-top/back-to-top';
 @Component({
   selector: 'app-todos-los-productos',
-  imports: [CommonModule, FormsModule, LucideSearch, LucidePackage, TranslatePipe,LucideCheck, PageHero, SlicePipe, DecimalPipe, BackToTop],
+  imports: [CommonModule, FormsModule, LucideSearch, LucidePackage, LucideHeart, TranslatePipe,LucideCheck, PageHero, SlicePipe, DecimalPipe, BackToTop],
   templateUrl: './todos-los-productos.html',
   styleUrl: './todos-los-productos.css',
 })
 export class TodosLosProductos implements OnInit, AfterViewInit, OnDestroy {
 
   private productosService = inject(ProductosService);
+  readonly favorites = inject(FavoritesService);
   private router = inject(Router);
   private authService = inject(AuthService);
   private carritosService = inject(CarritosService);
