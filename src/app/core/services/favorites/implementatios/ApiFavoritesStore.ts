@@ -8,6 +8,7 @@ export interface FavoriteResponse {
   productId: number;
   slug: string;
   name: string;
+  description: string | null;
   sku: string;
   platform: string | null;
   salePrice: number;

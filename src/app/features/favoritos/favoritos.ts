@@ -12,7 +12,7 @@ import { AuthService } from '@core/services/auth/auth';
 import { PageHero } from '../layout/page-hero/page-hero';
 
 type FavoriteProductCard = Pick<PublicProductResponse,
-  'id' | 'slug' | 'sku' | 'name' | 'platform' | 'salePrice' | 'imageUrl'>;
+  'id' | 'slug' | 'sku' | 'name' | 'description' | 'platform' | 'salePrice' | 'imageUrl'>;
 
 @Component({
   selector: 'app-favoritos',
@@ -87,6 +87,7 @@ export class Favoritos {
         slug: favorito.slug,
         sku: favorito.sku,
         name: favorito.name,
+        description: favorito.description,
         platform: favorito.platform,
         salePrice: favorito.salePrice,
         imageUrl: favorito.imageUrl,

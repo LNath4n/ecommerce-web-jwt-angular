@@ -35,6 +35,9 @@
                   }
                 </div>
                 <h3 class="favorite-product-title" [title]="producto.name">{{ producto.name }}</h3>
+                <p class="favorite-product-description" [title]="producto.description || ''">
+                  {{ (producto.description || '') | slice:0:60 }}{{ (producto.description?.length ?? 0) > 60 ? '...' : '' }}
+                </p>
                 <p class="favorite-product-meta">
                   {{ producto.platform || ('PRODUCTS_PAGE.GLOBAL' | translate) }}
                 </p>
