@@ -263,6 +263,42 @@
         </div>
       </div>
     </section>
+
+    @if (relacionados().length > 0) {
+    <section class="relacionados-section" aria-labelledby="relacionados-title">
+      <h2 id="relacionados-title" class="section-title mb-4">Productos relacionados</h2>
+      <div class="row g-4">
+        @for (relacionado of relacionados(); track relacionado.id) {
+        <div class="col-12 col-md-4 col-lg-3">
+          <a class="product-item" [routerLink]="['/products', relacionado.slug]">
+            <div class="product-media">
+              @if (relacionado.imageUrl && !imagenFallida(relacionado.id)) {
+              <img class="product-thumbnail" [src]="relacionado.imageUrl" [alt]="relacionado.name" loading="lazy"
+                (error)="marcarImagenFallida(relacionado.id)">
+              } @else {
+              <div class="product-thumbnail d-flex justify-content-center align-items-center">
+                <svg lucidePackage color="#3b5d50" [size]="96" [strokeWidth]="1.25"></svg>
+              </div>
+              }
+            </div>
+            <h3 class="product-title" [title]="relacionado.name">{{ relacionado.name }}</h3>
+            @if (relacionado.description) {
+            <p class="product-description" [title]="relacionado.description">{{ relacionado.description }}</p>
+            }
+            <p class="mb-1 product-meta"
+              [title]="(relacionado.platform || relacionado.type) + ' · ' + (relacionado.region || ('PRODUCTS_PAGE.GLOBAL' | translate))">
+              {{ relacionado.platform || relacionado.type }} · {{ relacionado.region || ('PRODUCTS_PAGE.GLOBAL' | translate) }}
+            </p>
+            <p class="mb-1 product-meta">{{ 'PRODUCTS_PAGE.STOCK' | translate }}: {{ relacionado.stock }}</p>
+            <strong class="product-price">
+              <span class="product-price-currency">$</span>{{ relacionado.salePrice }}
+            </strong>
+          </a>
+        </div>
+        }
+      </div>
+    </section>
+    }
     } @else if (estado.status === 'not-found') {
     <div class="text-center py-5">
       <h2 class="section-title mb-3">{{ estado.message ?? ('PRODUCT_DETAIL.NOT_FOUND' | translate) }}</h2>

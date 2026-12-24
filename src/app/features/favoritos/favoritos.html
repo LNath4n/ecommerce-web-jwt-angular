@@ -9,9 +9,11 @@
     } @else {
       <div class="row">
         @for (producto of productos(); track producto.id) {
-          <div class="col-12 col-md-4 col-lg-3 mb-5 favorite-product">
+          <div class="col-12 col-md-4 col-lg-3 mb-5 favorite-product"
+            [class.favorite-product-removing]="productosSaliendo().has(producto.id)">
             <article class="favorite-card">
-              <button type="button" class="favorite-toggle" (click)="quitarFavorito(producto.id)"
+              <button type="button" class="favorite-toggle" [disabled]="productosSaliendo().has(producto.id)"
+                (click)="quitarFavorito(producto.id)"
                 [attr.aria-label]="'FAVORITES.REMOVE' | translate">
                 <svg lucideHeart [size]="20" [attr.fill]="'#e4526f'"></svg>
               </button>
@@ -26,13 +28,9 @@
                   }
                 </div>
                 <h3 class="favorite-product-title" [title]="producto.name">{{ producto.name }}</h3>
-                <p class="favorite-product-description" [title]="producto.description || ''">
-                  {{ (producto.description || '') | slice:0:60 }}{{ (producto.description?.length ?? 0) > 60 ? '...' : '' }}
-                </p>
                 <p class="favorite-product-meta">
-                  {{ producto.platform || producto.type }} · {{ producto.region || ('PRODUCTS_PAGE.GLOBAL' | translate) }}
+                  {{ producto.platform || ('PRODUCTS_PAGE.GLOBAL' | translate) }}
                 </p>
-                <p class="favorite-product-meta">{{ 'PRODUCTS_PAGE.STOCK' | translate }}: {{ producto.stock }}</p>
                 <strong class="favorite-product-price">{{ producto.salePrice | currency:'MXN' }}</strong>
               </a>
             </article>

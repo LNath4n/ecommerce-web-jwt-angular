@@ -16,9 +16,18 @@
 .favorite-product:nth-child(3) { animation-delay: 120ms; }
 .favorite-product:nth-child(4) { animation-delay: 180ms; }
 
+.favorite-product-removing {
+  animation: favorite-product-exit 240ms ease-in forwards;
+  pointer-events: none;
+}
+
 @keyframes favorite-product-enter {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes favorite-product-exit {
+  to { opacity: 0; transform: translateX(12px) scale(0.97); }
 }
 
 .favorite-card {
@@ -121,5 +130,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .favorite-product { animation: none; }
+  .favorite-product-removing { animation: none; opacity: 0; }
   .favorite-card, .favorite-toggle { transition: none; }
 }

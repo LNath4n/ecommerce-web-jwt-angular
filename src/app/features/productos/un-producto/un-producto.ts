@@ -69,6 +69,7 @@ export class UnProducto {
   private imagenesFallidas = signal<Set<number>>(new Set());
 
   readonly resenas = signal<ReviewResponse[]>([]);
+  readonly relacionados = signal<PublicProductResponse[]>([]);
   readonly resumenResenas = signal<ReviewSummary | null>(null);
   readonly paginaResenas = signal(0);
   readonly totalPaginasResenas = signal(0);
@@ -103,7 +104,21 @@ export class UnProducto {
     switchMap(slug => {
       this.resenasProductId = null;
       this.limpiarResenas();
+      this.relacionados.set([]);
       if (!slug) return of<ProductoEstado>({ status: 'not-found', message: null });
+
+      this.productosService.obtenerRelacionadosPorSlug(slug).subscribe({
+        next: productos => {
+          if (this.route.snapshot.paramMap.get('slug') === slug) {
+            this.relacionados.set((productos ?? []).slice(0, 4));
+          }
+        },
+        error: () => {
+          if (this.route.snapshot.paramMap.get('slug') === slug) {
+            this.relacionados.set([]);
+          }
+        },
+      });
 
       return this.productosService.getBySlug(slug).pipe(
         map(producto => {

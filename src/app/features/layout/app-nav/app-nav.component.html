@@ -29,8 +29,6 @@
       } @else {
       <a mat-list-item routerLink="/register" (click)="drawer.close()">{{ 'NAV.REGISTER' | translate }}</a>
       }
-      <a mat-list-item routerLink="/favorites" (click)="drawer.close()">{{ 'NAV.FAVORITES' | translate }}</a>
-
       <div class="drawer-bottom">
         @if (isLoggedIn()) {
         <div class="account-links">
@@ -189,6 +187,10 @@
     <a routerLink="/products/featured" routerLinkActive="active">
       <span class="icon-wrap"><svg lucideStar [size]="22"></svg></span>
       <span>{{ 'NAV.FEATURED' | translate }}</span>
+    </a>
+    <a routerLink="/favorites" routerLinkActive="active">
+      <span class="icon-wrap"><svg lucideHeart [size]="22"></svg></span>
+      <span>{{ 'NAV.FAVORITES' | translate }}</span>
     </a>
 
   @if (isLoggedIn()) {

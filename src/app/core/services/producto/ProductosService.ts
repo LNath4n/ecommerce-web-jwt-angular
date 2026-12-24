@@ -35,6 +35,12 @@ export class ProductosService {
     );
   }
 
+  obtenerRelacionadosPorSlug(slug: string): Observable<PublicProductResponse[]> {
+    return this.http.get<PublicProductResponse[]>(
+      `${this.url}/slug/${encodeURIComponent(slug)}/related`
+    );
+  }
+
   obtenerResenas(idProducto: number, page = 0, size = 10): Observable<ReviewPage> {
     const params = new HttpParams()
       .set('page', page.toString())
