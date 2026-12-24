@@ -89,6 +89,7 @@
     "BACK": "Regresar",
     "CHECKING_REVIEW_ELIGIBILITY": "Verificando si puedes reseñar este producto...",
     "CUSTOMER_REVIEWS": "Opiniones de clientes",
+    "RELATED_PRODUCTS": "Productos relacionados",
     "DELETE_REVIEW": "Eliminar reseña",
     "DELETE_REVIEW_CONFIRM": "¿Seguro que deseas eliminar tu reseña? Esta acción no se puede deshacer.",
     "DELETE_REVIEW_ERROR": "No se pudo eliminar tu reseña.",
@@ -402,6 +403,7 @@
     "ADD": "Agregar a favoritos",
     "ADD_ERROR": "No se pudo guardar en favoritos; el producto sigue en el carrito.",
     "ADDED": "Producto agregado a favoritos.",
+    "SYNC_SIGN_IN": "Inicia sesión para vincular tus favoritos entre dispositivos.",
     "ALREADY": "Este producto ya estaba en tus favoritos.",
     "REMOVE": "Quitar de favoritos",
     "EMPTY": "Aún no agregas productos a tus favoritos."

@@ -26,6 +26,7 @@ export class Favoritos {
   private readonly productsService = inject(ProductosService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  readonly sesionActiva = this.authService.isLoggedIn;
 
   readonly productos = signal<FavoriteProductCard[]>([]);
   readonly cargando = signal(true);

@@ -266,7 +266,7 @@
 
     @if (relacionados().length > 0) {
     <section class="relacionados-section" aria-labelledby="relacionados-title">
-      <h2 id="relacionados-title" class="section-title mb-4">Productos relacionados</h2>
+      <h2 id="relacionados-title" class="section-title mb-4">{{ 'PRODUCT_DETAIL.RELATED_PRODUCTS' | translate }}</h2>
       <div class="row g-4">
         @for (relacionado of relacionados(); track relacionado.id) {
         <div class="col-12 col-md-4 col-lg-3">

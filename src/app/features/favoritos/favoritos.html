@@ -2,6 +2,13 @@
 
 <section class="favorites-page product-section">
   <div class="container">
+    @if (!sesionActiva()) {
+      <p class="favorites-sync-notice">
+        {{ 'FAVORITES.SYNC_SIGN_IN' | translate }}
+        <a routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
+      </p>
+    }
+
     @if (cargando()) {
       <p class="text-center" role="status">{{ 'PRODUCTS_PAGE.LOADING_MORE' | translate }}</p>
     } @else if (productos().length === 0) {

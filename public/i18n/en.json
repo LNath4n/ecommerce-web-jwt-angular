@@ -89,6 +89,7 @@
     "BACK": "Back",
     "CHECKING_REVIEW_ELIGIBILITY": "Checking whether you can review this product...",
     "CUSTOMER_REVIEWS": "Customer reviews",
+    "RELATED_PRODUCTS": "Related products",
     "DELETE_REVIEW": "Delete review",
     "DELETE_REVIEW_CONFIRM": "Are you sure you want to delete your review? This action cannot be undone.",
     "DELETE_REVIEW_ERROR": "Could not delete your review.",
@@ -402,6 +403,7 @@
     "ADD": "Add to favorites",
     "ADD_ERROR": "Could not save to favorites; the product is still in your cart.",
     "ADDED": "Product added to favorites.",
+    "SYNC_SIGN_IN": "Sign in to sync your favorites across devices.",
     "ALREADY": "This product is already in your favorites.",
     "REMOVE": "Remove from favorites",
     "EMPTY": "You haven't added any favorites yet."
